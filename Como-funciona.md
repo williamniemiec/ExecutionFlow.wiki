@@ -10,7 +10,7 @@ Após o término de um método de teste é executado, pelo aspecto TestMethodCol
 Após ser gerado o test path de todos os métodos coletados no método de teste, a classe ExecutionFlow irá exportar os dados salvos. Essa exportação será feita de acordo com o que estiver definido na variável `exporter` da classe ExecutionFlow (o valor dessa variável depende de qual versão você está utilizando - `ExecutionFlow_ConsoleExporter` ou `ExecutionFlow_FileExporter`). Caso vocÊ use a versão `ExecutionFlow_FileExporter`, os arquivos serão gerados no diretório "testPaths".
 
 ### Exemplo - [SimpleTest](https://github.com/williamniemiec/ExecutionFlow/blob/master/examples/SimpleTest.java)
-Ex com um teste apenas para simplificar, sendo que exporter é consoleExporter:
+Exemplo com um teste apenas para simplificar, sendo que exporter é consoleExporter:
 <pre>
 	<code>
 		public class SimpleTest 
