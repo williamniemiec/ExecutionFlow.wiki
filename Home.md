@@ -1,4 +1,8 @@
-# Home
+# Execution flow
+![](https://github.com/williamniemiec/ExecutionFlow/blob/master/media/logo/logo.jpg?raw=true)
+Aplicação que tem por objetivo exibir o caminho de teste (test path) de métodos de teste feitos com o JUnit.
+
+<hr />
 
 ## Requisitos
 - [Eclipse 2019-06](https://www.eclipse.org/downloads/packages/release/2019-06)
