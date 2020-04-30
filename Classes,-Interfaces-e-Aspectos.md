@@ -11,10 +11,7 @@
 
 |        Nome        | Tipo |	Descrição	|
 |----------------|-------|--------------------------------------------------|
-|	CheapCoverage	|	`Classe`	|	Computa test path via análise de bytecode |
 |	JDB				|	`Classe`	|	Computa test path via debugging	|
-|	RT				|	`Classe`	|	Classe auxiliar da classe `CheapCoverage`	|
-|	TestPathManager	|	`Classe`	|	Computa test path a partir das técnicas disponíveis (CheapCoverage ou JDB)	|
 
 
 ### executionFlow.exporter
