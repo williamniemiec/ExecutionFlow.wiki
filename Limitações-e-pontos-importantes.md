@@ -1,5 +1,5 @@
-# Pontos importantes
-Como ja dito anteriormente, as estruturas if-else, switch e try-catch possuem algumas linhas omitidas no test path. Segue abaixo um exemplo claro da omissão de cada uma dessas estruturas.
+# Limitações e pontos importantes
+As estruturas if-else, switch e try-catch possuem algumas linhas omitidas no test path. Segue abaixo um exemplo claro da omissão de cada uma dessas estruturas.
 
 ### If-else
 Considere o código abaixo:
@@ -35,8 +35,14 @@ Considere o código abaixo:
 |	[47, <b>49</b>, <b>50</b>, 51, 52, 53]	|	[47, 51, 52, 53]	|
 
 Além disso, ambas as abordagens não consideram linhas em que só são declaradas variáveis, sem inicializá-las.
+
 ### Declaração de variaveis sem inicialização
 ![var_noInit](https://github.com/williamniemiec/ExecutionFlow/blob/master/media/examples/variables/var_noInit.png?raw=true)
 
 ### Declaração de variaveis com inicialização
 ![var_withInit](https://github.com/williamniemiec/ExecutionFlow/blob/master/media/examples/variables/var_withInit.png?raw=true)
+
+
+Além disso, é obrigatório que todos os arquivos binários sejam postos em um mesmo diretório raiz, isto é, a aplicação pode não funcionar corretamente se fpr especificado mais de um diretório de saída para classes compiladas. Isso implica que projetos que utilizam [maven](https://maven.apache.org/) não são compatíveis.
+### Projeto feito usando maven em que as saídas das classes são colocadas em diretórios diferentes
+![bin_output](https://github.com/williamniemiec/ExecutionFlow/blob/master/media/examples/bin_output.png?raw=true)
