@@ -17,5 +17,12 @@ Aplicação que tem por objetivo exibir o caminho de teste (test path) de métod
 
 <b>OBS:</b> Não está sendo gerado o test path completo das estruturas de controle de fluxo if-else e switch. Confira mais detalhes [aqui](https://github.com/williamniemiec/ExecutionFlow/wiki/Pontos-importantes#pontos-importantes).
 
+## Branches
+| Nome | Descrição |
+|--------------------|------------------|
+|	[core_asm](https://github.com/williamniemiec/ExecutionFlow/tree/core_asm)	|	Computa o test path via análise do bytecode da classe	|
+|	[core_hybrid](https://github.com/williamniemiec/ExecutionFlow/tree/core_hybrid)	|	Computa o test path via análise do bytecode da classe e via debugging (será feito merge dos dois)	|
+|	[master](https://github.com/williamniemiec/ExecutionFlow/)	|	Computa o test path via debug	|
+
 ## Organização do projeto
 ![UML diagram](https://github.com/williamniemiec/ExecutionFlow/blob/master/media/uml/UML.png?raw=true)
