@@ -43,6 +43,6 @@ Além disso, ambas as abordagens não consideram linhas em que só são declarad
 ![var_withInit](https://github.com/williamniemiec/ExecutionFlow/blob/master/media/examples/variables/var_withInit.png?raw=true)
 
 
-Além disso, é obrigatório que todos os arquivos binários sejam postos em um mesmo diretório raiz, isto é, a aplicação pode não funcionar corretamente se fpr especificado mais de um diretório de saída para classes compiladas. Isso implica que projetos que utilizam [maven](https://maven.apache.org/) não são compatíveis.
+Além disso, é obrigatório que todos os arquivos binários sejam postos em um mesmo diretório raiz, isto é, a aplicação pode não funcionar corretamente se for especificado mais de um diretório de saída para classes compiladas. Isso implica que projetos que utilizam [maven](https://maven.apache.org/) não são compatíveis.
 ### Projeto feito usando maven em que as saídas das classes são colocadas em diretórios diferentes
 ![bin_output](https://github.com/williamniemiec/ExecutionFlow/blob/master/media/examples/bin_output.png?raw=true)
