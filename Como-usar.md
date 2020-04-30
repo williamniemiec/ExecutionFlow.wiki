@@ -22,3 +22,5 @@
 <b>OBS:</b> O exemplo utilizado pode ser encontrado na pasta [examples](https://github.com/williamniemiec/ExecutionFlow/blob/master/examples/JUnitSimulation.java).
 
 <b>OBS:</b> Mantenha a janela do eclipse ativa durante a computação do test path; caso contrário, a computação pode levar mais tempo do que o previsto.
+
+Vale ressaltar que é possível computar todos os test paths de um pacote de uma vez, bastando executar o JUnit no pacote (clique com o botão esquerdo no pacote, vá em 'Run As' e selecione 'JUnit Test')
