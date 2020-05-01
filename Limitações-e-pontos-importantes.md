@@ -64,6 +64,19 @@ Além disso, ambas as abordagens não consideram linhas em que só são declarad
 
 <hr />
 
+Além disso, sempre é considerada a última linha do método como executada, mesmo que haja um retorno antes.
+### Retorno antes do fim
+
+![if-else](https://github.com/williamniemiec/ExecutionFlow/blob/master/media/examples/controlFlow/if-else.png?raw=true)
+
+<b>Entrada: -1</b> 
+
+| Test path esperado | Test path gerado |
+|--------------------|------------------|
+|	[11, 12]	|	[11, 12, <b>25</b>]	|
+
+<hr />
+
 Por fim, é obrigatório que todos os arquivos binários sejam postos em um mesmo diretório raiz, isto é, a aplicação pode não funcionar corretamente se for especificado mais de um diretório de saída para classes compiladas. Isso implica que projetos que utilizam [maven](https://maven.apache.org/) não são compatíveis.
 ### Projeto feito usando maven em que as saídas das classes são colocadas em diretórios diferentes
 ![bin_output](https://github.com/williamniemiec/ExecutionFlow/blob/master/media/examples/bin_output.png?raw=true)
