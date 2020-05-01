@@ -11,7 +11,7 @@
 
 |        Nome        | Tipo |	Descrição	|
 |----------------|-------|--------------------------------------------------|
-|	JDB				|	`Classe`	|	Computa test path via debugging	|
+|	JDB				|	`Classe`	|	Computa test path via debug	|
 
 
 ### executionFlow.exporter
