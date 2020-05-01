@@ -23,4 +23,4 @@ Para exemplificar, suponha que será gerado o test path do método com essa assi
 Os test paths desse método serão postos nesse diretório:
 > testPaths/executionFlow/runtime/TestClass.factorial(int)
 
-Um exemplo real desse método pode ser encontrado [aqui](https://github.com/williamniemiec/ExecutionFlow/blob/master/testPaths/executionFlow/runtime/testClasses/TestClass.factorial(int)).
+Um exemplo real desse método pode ser encontrado [aqui](https://github.com/williamniemiec/ExecutionFlow/blob/master/testPaths/testClasses/TestClass.factorial(int)).
