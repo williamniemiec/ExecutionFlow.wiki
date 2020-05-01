@@ -4,7 +4,7 @@
 |----------------|-------------------------------|-----------------------------|
 |.settings|`Diretório`|Diretório gerado por IDE (Eclipse)|
 | bin |`Diretório`      |Arquivos binários (.class)|
-|example   |`Diretório`|	Projeto que foi utilizado na exemplificação de como usar a aplicação   |
+|examples   |`Diretório`|	Exemplos de testes JUnit para ver o funcionamento da aplicação   |
 |lib   |`Diretório`|Bibliotecas que o projeto depende   |
 |media |`Diretório`|Informações visuais / Diagrama UML|
 |releases |`Diretório`|Versões lançadas da aplicação|
@@ -26,7 +26,7 @@
 |ExecutionFlow.java|`Arquivo`|Classe principal - responsável pela comunicação com todas as demais classes|
 
 ### /tests
-Contém alguns testes relativos ao pacote `executionFlow.core` sem simular a coleta de dados pelos aspectos. Exemplos de testes mais complexos podem ser encontrados na pasta [examples](https://github.com/williamniemiec/ExecutionFlow/tree/master/examples), onde a coleta será feita pelos aspectos.
+Contém alguns testes relativos ao pacote `executionFlow.core` sem usar a coleta de dados pelos aspectos (sera simulada essa coleta). Exemplos de testes mais complexos podem ser encontrados na pasta [examples](https://github.com/williamniemiec/ExecutionFlow/tree/master/examples), onde a coleta será feita pelos aspectos.
 
 |        Nome        |Tipo|Descrição|
 |----------------|-------------------------------|-----------------------------|
