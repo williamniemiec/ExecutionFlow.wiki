@@ -1,5 +1,7 @@
 # Limitações e pontos importantes
-As estruturas if-else, switch e try-catch possuem algumas linhas omitidas no test path. Segue abaixo exemplos claros da omissão de cada uma dessas estruturas.
+Há um problema de desempenho ao executar vários métodos de teste. Porém, se esses métodos de teste forem executados individualmente (um por execução), o desempenho é bom. Esse é um problema que será resolvido nas próximas versões da aplicação.
+
+Além disso, as estruturas if-else, switch e try-catch possuem algumas linhas omitidas no test path. Segue abaixo exemplos claros da omissão de cada uma dessas estruturas.
 
 <b>OBS:</b> O código fonte dos exemplos mostrados abaixo se encontram [aqui](https://github.com/williamniemiec/ExecutionFlow/blob/master/examples/controlFlow/TestClass_ControlFlow.java).
 
