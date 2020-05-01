@@ -14,11 +14,11 @@ Aplicação que tem por objetivo exibir o caminho de teste (test path) de métod
 - Cada método de teste deve possuir uma das seguintes anotações: `@Test`.
 - Todos os arquivos binários sejam postos em um mesmo diretório raiz, isto é, a aplicação pode não funcionar corretamente se for especificado mais de um diretório de saída para classes compiladas. Isso implica que projetos que utilizam maven não são compatíveis.
 
+Veja outras limitações [aqui](https://github.com/williamniemiec/ExecutionFlow/wiki/Limita%C3%A7%C3%B5es-e-pontos-importantes).
+
 <b>OBS:</b> Em breve será adicionado o suporte a testes com as seguintes anotações: `@RepeatedTest`, `@ParameterizedTest ` e `@TestFactory`.
 
 <b>OBS:</b> Não está sendo gerado o test path completo das estruturas de controle de fluxo if-else e switch. Confira mais detalhes [aqui](https://github.com/williamniemiec/ExecutionFlow/wiki/Limita%C3%A7%C3%B5es-e-pontos-importantes).
-
-Veja outras limitações [aqui](https://github.com/williamniemiec/ExecutionFlow/wiki/Limita%C3%A7%C3%B5es-e-pontos-importantes).
 
 ## Branches
 | Nome | Descrição |
