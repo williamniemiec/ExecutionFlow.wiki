@@ -22,7 +22,7 @@ Aplicação que tem por objetivo exibir o caminho de teste (test path) de métod
 | Nome | Descrição |
 |--------------------|------------------|
 |	[core_asm](https://github.com/williamniemiec/ExecutionFlow/tree/core_asm)	|	Computa o test path via análise do bytecode da classe	|
-|	[core_hybrid](https://github.com/williamniemiec/ExecutionFlow/tree/core_hybrid)	|	Computa o test path via análise do bytecode da classe e via debugging (será feito merge dos dois)	|
+|	[core_hybrid](https://github.com/williamniemiec/ExecutionFlow/tree/core_hybrid)	|	Computa o test path via análise do bytecode da classe e via debug (será feito merge dos dois)	|
 |	[master](https://github.com/williamniemiec/ExecutionFlow/)	|	Computa o test path via debug	|
 
 ## Organização do projeto
