@@ -48,7 +48,7 @@ Considere o código abaixo:
 
 <hr />
 
-Além disso, ambas as abordagens não consideram linhas em que só são declaradas variáveis, sem inicializá-las.
+Além disso, não são consideradas linhas em que só são declaradas variáveis, sem inicializá-las.
 
 ### Declaração de variaveis sem inicialização
 <b>Entrada:</b> 5
