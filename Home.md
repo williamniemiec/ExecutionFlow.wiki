@@ -15,7 +15,7 @@ Aplicação que tem por objetivo exibir o caminho de teste (test path) de métod
 
 <b>OBS:</b> Em breve será adicionado o suporte a testes com as seguintes anotações: `@RepeatedTest`, `@ParameterizedTest ` e `@TestFactory`.
 
-<b>OBS:</b> Não está sendo gerado o test path completo das estruturas de controle de fluxo if-else e switch. Confira mais detalhes [aqui](https://github.com/williamniemiec/ExecutionFlow/wiki/Pontos-importantes#pontos-importantes).
+<b>OBS:</b> Não está sendo gerado o test path completo das estruturas de controle de fluxo if-else e switch. Confira mais detalhes [aqui](https://github.com/williamniemiec/ExecutionFlow/wiki/Limita%C3%A7%C3%B5es-e-pontos-importantes).
 
 ## Branches
 | Nome | Descrição |
