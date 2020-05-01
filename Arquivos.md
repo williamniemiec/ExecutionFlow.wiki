@@ -9,7 +9,7 @@
 |media |`Diretório`|Informações visuais / Diagrama UML|
 |releases |`Diretório`|Versões lançadas da aplicação|
 |src     |`Diretório`| Arquivos fonte|
-|testPaths|`Diretório`|Test paths gerados sobre os testes presentes na pasta [runtime](https://github.com/williamniemiec/ExecutionFlow/blob/master/tests/executionFlow/runtime)|
+|testPaths|`Diretório`|Test paths gerados sobre alguns testes presentes na pasta [examples](https://github.com/williamniemiec/ExecutionFlow/blob/master/examples)|
 |tests|`Diretório`|Testes dos arquivos fonte|
 |.class|`Arquivo`|Arquivo gerado por IDE (Eclipse)|
 |.project|`Arquivo`|Arquivo gerado por IDE (Eclipse)|
@@ -26,7 +26,7 @@
 |ExecutionFlow.java|`Arquivo`|Classe principal - responsável pela comunicação com todas as demais classes|
 
 ### /tests
-Contém alguns testes relativos ao pacote `executionFlow.core` sem simular a coleta de dados pelos aspectos. Exemplos de testes mais complexos podem ser encontrados na pasta [examples](https://github.com/williamniemiec/ExecutionFlow/tree/examples), onde a coleta será feita pelos aspectos.
+Contém alguns testes relativos ao pacote `executionFlow.core` sem simular a coleta de dados pelos aspectos. Exemplos de testes mais complexos podem ser encontrados na pasta [examples](https://github.com/williamniemiec/ExecutionFlow/tree/master/examples), onde a coleta será feita pelos aspectos.
 
 |        Nome        |Tipo|Descrição|
 |----------------|-------------------------------|-----------------------------|
