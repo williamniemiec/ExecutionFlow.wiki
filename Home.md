@@ -12,6 +12,7 @@ Aplicação que tem por objetivo exibir o caminho de teste (test path) de métod
 
 ## Restrições da aplicação
 - Cada método de teste deve possuir uma das seguintes anotações: `@Test`.
+- Todos os arquivos binários sejam postos em um mesmo diretório raiz, isto é, a aplicação pode não funcionar corretamente se for especificado mais de um diretório de saída para classes compiladas. Isso implica que projetos que utilizam maven não são compatíveis.
 
 <b>OBS:</b> Em breve será adicionado o suporte a testes com as seguintes anotações: `@RepeatedTest`, `@ParameterizedTest ` e `@TestFactory`.
 
