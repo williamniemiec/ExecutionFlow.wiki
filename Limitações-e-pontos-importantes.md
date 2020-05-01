@@ -1,5 +1,7 @@
 # Limitações e pontos importantes
-As estruturas if-else, switch e try-catch possuem algumas linhas omitidas no test path. Segue abaixo um exemplo claro da omissão de cada uma dessas estruturas.
+As estruturas if-else, switch e try-catch possuem algumas linhas omitidas no test path. Segue abaixo exemplos claros da omissão de cada uma dessas estruturas.
+
+<b>OBS:</b> O código fonte dos exemplos mostrados abaixo se encontram [aqui](https://github.com/williamniemiec/ExecutionFlow/blob/master/examples/controlFlow/TestClass_ControlFlow.java).
 
 <hr />
 
