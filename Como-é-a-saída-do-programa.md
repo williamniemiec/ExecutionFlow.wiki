@@ -18,9 +18,9 @@ Em arquivos será criado um diretório (por padrão será "testPaths") e nele se
 > package_name/class_name.method_name(arguments)
 
 Para exemplificar, suponha que será gerado o test path do método com essa assinatura:
-> executionFlow.runtime.TestClass.factorial(int)
+> againstRequirements.AgainstRequirementsTestClass.factorial(long)
 
 Os test paths desse método serão postos nesse diretório:
-> testPaths/executionFlow/runtime/TestClass.factorial(int)
+> testPaths/againstRequirements/AgainstRequirementsTestClass.factorial(long)
 
-Um exemplo real desse método pode ser encontrado [aqui](https://github.com/williamniemiec/ExecutionFlow/blob/master/testPaths/testClasses/TestClass.factorial(int)).
+Um exemplo real desse método pode ser encontrado [aqui](https://github.com/williamniemiec/ExecutionFlow/tree/master/testPaths/againstRequirements/AgainstRequirementsTestClass.factorial(long)).
