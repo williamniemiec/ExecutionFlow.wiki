@@ -1,84 +1,44 @@
 # Limitações e pontos importantes
-Há um problema de desempenho ao executar vários métodos de teste. Porém, se esses métodos de teste forem executados individualmente (um por execução), o desempenho é bom. Esse é um problema que será resolvido nas próximas versões da aplicação.
+## Pontos importantes
+- Se o método de teste falhar (ou seja, se um assert não coincidir com o resultado esperado) o test path pode não ser gerado
+- Se ao executar o método de teste não for gerado o test path, [execute `clean` no projeto](https://github.com/williamniemiec/ExecutionFlow/wiki/Solu%C3%A7%C3%A3o-de-problemas#clean)
+- Não interrompa a execução do teste antes de ser exibida a mensagem 'Processing completed', caso contrário o arquivo fonte do código pode ser comprometido. Caso isso ocorra, veja [aqui](https://github.com/williamniemiec/ExecutionFlow/wiki/Solu%C3%A7%C3%A3o-de-problemas#arquivo-fonte-comprometido) como recuperar o arquivo original.
 
-Além disso, as estruturas if-else, switch e try-catch possuem algumas linhas omitidas no test path. Segue abaixo exemplos claros da omissão de cada uma dessas estruturas.
+## Limitações
+- Não está sendo pego a assinatura dos métodos de teste e do método em métodos que estão em uma classe que utiliza o padrão de projeto ['builder'](https://www.geeksforgeeks.org/builder-design-pattern/).
 
-<b>OBS:</b> O código fonte dos exemplos mostrados abaixo se encontram [aqui](https://github.com/williamniemiec/ExecutionFlow/blob/master/examples/controlFlow/TestClass_ControlFlow.java).
+- Métodos de teste devem ter a última chave fechada ('}') em uma nova linha, não podendo ter instruções nessa linha
 
-<hr />
+### Exemplo - funciona corretamente
+<pre><code>	
+...
+@Test
+public void ifElseTest3() 
+{
+	TestClass_ControlFlow tccf = new TestClass_ControlFlow();
+	String result = tccf.ifElseMethod(2);
+	String expectedResult = "Number 2";
+	
+	assertEquals(expectedResult, result); 
+}
+...
+</code></pre>
 
-### If-else
-Considere o código abaixo:
+### Exemplo - não funcionaria corretamente
+<pre><code>	
+...
+@Test
+public void ifElseTest3() 
+{
+	TestClass_ControlFlow tccf = new TestClass_ControlFlow();
+	String result = tccf.ifElseMethod(2);
+	String expectedResult = "Number 2";
+	
+	assertEquals(expectedResult, result); }
+...
+</code></pre>
 
-![if-else](https://github.com/williamniemiec/ExecutionFlow/blob/master/media/examples/controlFlow/if-else.png?raw=true)
+- É obrigatório que todos os arquivos binários sejam postos em um mesmo diretório raiz, isto é, a aplicação pode não funcionar corretamente se for especificado mais de um diretório de saída para classes compiladas. Isso implica que projetos que utilizam [maven](https://maven.apache.org/) não são compatíveis.
 
-<b>Entrada:</b> 2
-| Test path esperado | Test path gerado |
-|--------------------|------------------|
-|	[11, 15, 17, 19, <b>21</b>, 22, 25]	|	[11, 15, 17, 19, 22, 25]	|
-
-<hr />
-
-### Switch
-Considere o código abaixo:
-
-![switch](https://github.com/williamniemiec/ExecutionFlow/blob/master/media/examples/controlFlow/switch.png?raw=true)
-
-<b>Entrada:</b> 'É'
-
-| Test path esperado | Test path gerado |
-|--------------------|------------------|
-|	[64, 66, <b>67</b>, <b>68</b>, <b>69</b>, <b>70</b>, <b>73</b>, 76, 77, 96]	|	[64, 66, 76, 77, 96]	|
-
-<hr />
-
-### Try-catch - try
-![try-catch_try](https://github.com/williamniemiec/ExecutionFlow/blob/master/media/examples/controlFlow/try-catch_try.png?raw=true)
-
-| Test path esperado | Test path gerado |
-|--------------------|------------------|
-|	[30, <b>32</b>, <b>33</b>, 34, 35, 36, 37, 38, 42]	|	[30, 34, 35, 36, 37, 38, 42]	|
-
-<hr />
-
-### Try-catch - catch
-![try-catch_catch](https://github.com/williamniemiec/ExecutionFlow/blob/master/media/examples/controlFlow/try-catch_catch.png?raw=true)
-
-| Test path esperado | Test path gerado |
-|--------------------|------------------|
-|	[47, <b>49</b>, <b>50</b>, 51, 52, 53]	|	[47, 51, 52, 53]	|
-
-<hr />
-
-Além disso, não são consideradas linhas em que só são declaradas variáveis, sem inicializá-las.
-
-### Declaração de variaveis sem inicialização
-<b>Entrada:</b> 5
-
-![var_noInit](https://github.com/williamniemiec/ExecutionFlow/blob/master/media/examples/variables/var_noInit.png?raw=true)
-
-<hr />
-
-### Declaração de variaveis com inicialização
-<b>Entrada:</b> 5
-
-![var_withInit](https://github.com/williamniemiec/ExecutionFlow/blob/master/media/examples/variables/var_withInit.png?raw=true)
-
-<hr />
-
-Além disso, sempre é considerada a última linha do método como executada, mesmo que haja um retorno antes.
-### Retorno antes do fim
-
-![if-else](https://github.com/williamniemiec/ExecutionFlow/blob/master/media/examples/controlFlow/if-else.png?raw=true)
-
-<b>Entrada: -1</b> 
-
-| Test path esperado | Test path gerado |
-|--------------------|------------------|
-|	[11, 12]	|	[11, 12, <b>25</b>]	|
-
-<hr />
-
-Por fim, é obrigatório que todos os arquivos binários sejam postos em um mesmo diretório raiz, isto é, a aplicação pode não funcionar corretamente se for especificado mais de um diretório de saída para classes compiladas. Isso implica que projetos que utilizam [maven](https://maven.apache.org/) não são compatíveis.
 ### Projeto feito usando maven em que as saídas das classes são colocadas em diretórios diferentes
 ![bin_output](https://github.com/williamniemiec/ExecutionFlow/blob/master/media/examples/bin_output.png?raw=true)
