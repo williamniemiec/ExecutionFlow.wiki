@@ -9,7 +9,7 @@
 |media |`Diretório`|Informações visuais / Diagrama UML|
 |releases |`Diretório`|Versões lançadas da aplicação|
 |src     |`Diretório`| Arquivos fonte|
-|testPaths|`Diretório`|Test paths gerados sobre alguns testes presentes na pasta [examples](https://github.com/williamniemiec/ExecutionFlow/blob/master/examples)|
+|testPaths|`Diretório`|Test paths gerados sobre alguns testes presentes na pasta [examples](https://github.com/williamniemiec/ExecutionFlow/tree/master/examples)|
 |tests|`Diretório`|Testes dos arquivos fonte|
 |.class|`Arquivo`|Arquivo gerado por IDE (Eclipse)|
 |.project|`Arquivo`|Arquivo gerado por IDE (Eclipse)|
@@ -36,8 +36,11 @@ Contém alguns testes relativos ao pacote `executionFlow.core` sem usar a coleta
 ### /tests/executionFlow/core
 |        Nome        |Tipo|Descrição|
 |----------------|-------------------------------|-----------------------------|
+| files|`Diretório`|Contém códigos em java que são utilizados para testar a classe [FileParser](https://github.com/williamniemiec/ExecutionFlow/blob/master/src/executionFlow/core/FileParser.java)|
 |ExecutionFlowTest.java|`Arquivo`| Contém testes JUnit que utilizam as classes do diretório [math](https://github.com/williamniemiec/ExecutionFlow/tree/master/tests/math). Utilizado para testar se as classes do pacote `executionFlow.core` estão computando o test path corretamente caso os dados dos métodos sejam coletados corretamente.|
+| FileParserTest.java|`Arquivo`|Testes relativos a classe [FileParser](https://github.com/williamniemiec/ExecutionFlow/blob/master/src/executionFlow/core/FileParser.java)|
 | JDBTest.java|`Arquivo`|Testes relativos a classe [JDB](https://github.com/williamniemiec/ExecutionFlow/blob/master/src/executionFlow/core/JDB.java)|
+| JDBWithFileManagerTest.java|`Arquivo`|Testa o funcionamento da classe [JDB](https://github.com/williamniemiec/ExecutionFlow/blob/master/src/executionFlow/core/JDB.java) com a classe [FileManager](https://github.com/williamniemiec/ExecutionFlow/blob/master/src/executionFlow/core/FileManager.java)|
 
 
 ### /examples

@@ -11,6 +11,9 @@
 
 |        Nome        | Tipo |	Descrição	|
 |----------------|-------|--------------------------------------------------|
+|	FileCompiler				|	`Classe`	|	Compila arquivos java (.java -> .class)	|
+|	FileManager				|	`Classe`	|	Responsável pelo gerenciamento da classe FileCompiler e da classe FileParser	|
+|	FileParser				|	`Classe`	|	Adiciona instruções de declaração e inicialização de variável em locais do código que não existem ao fazer a conversão do código para bytecode	|
 |	JDB				|	`Classe`	|	Computa test path via debug	|
 
 
@@ -42,4 +45,5 @@
 |	MethodCollector			|	`Aspecto`			|	Captura todos os métodos com a anotação @Test, incluindo chamadas a outros métodos dentro deles. Ela não considera métodos nativos do java	|
 |	RuntimeCollector		|	`Aspecto abstrato`	|	Responsável pela coleta de dados e construtores de classes usadas nos testes	|
 |	SkipCollection			|	`Interface`			|	Anotação usada para indicar que uma classe não deve ter seus métodos coletados (será ignorada pelos coletores)	|
+|	SkipMethod			|	`Interface`			|	Anotação usada para indicar que um método de teste deve ser ignorado pelos coletores |
 |	TestMethodCollector		|	`Aspecto`			|	Captura todos os métodos com a anotação @Test, ignorando chamadas a outros métodos dentro deles. Ela não considera métodos nativos do java	|
