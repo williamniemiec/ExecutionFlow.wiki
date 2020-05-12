@@ -106,7 +106,32 @@ public void ifElseTest3()
 ...
 </code></pre>
 
-##### Método a ser gerado test path
+##### Método a ser gerado test path - antes pré-processamento
+<pre><code>	
+public class TestClass_ControlFlow 
+{
+	public String ifElseMethod(int num)
+	{
+		if (num < 0) {
+			return "";
+		}
+		
+		String response = "";
+		
+		if (num == 0) {
+			response = "Number zero";
+		} else if (num == 1) {
+			response = "Number one";
+		} else {
+			response = "Number "+num;
+		}
+		
+		return response;
+	}
+...
+</code></pre>
+
+##### Método a ser gerado test path - após pré-processamento
 <pre><code>	
 public class TestClass_ControlFlow 
 {
