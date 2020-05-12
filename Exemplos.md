@@ -1,1 +1,58 @@
 # Exemplos
+Alguns exemplos de geração de test paths. O código fonte dos exemplos mostrados abaixo se encontram [aqui](https://github.com/williamniemiec/ExecutionFlow/blob/master/examples/controlFlow/TestClass_ControlFlow.java).
+
+<hr />
+
+### If-else
+Considere o código abaixo:
+
+![if-else](https://github.com/williamniemiec/ExecutionFlow/blob/master/media/examples/controlFlow/if-else.png?raw=true)
+
+|Entrada| Test path gerado |
+|-------|------------------|
+|	-1	|	[11, 12]	|
+|	0	|	[11, 15, 17, 18, 25]	|
+|	1	|	[11, 15, 17, 19, 20, 25]	|
+|	2	|	[11, 15, 17, 19, 21, 22, 25]	|
+
+<hr />
+
+### Switch
+Considere o código abaixo:
+
+![switch](https://github.com/williamniemiec/ExecutionFlow/blob/master/media/examples/controlFlow/switch.png?raw=true)
+
+
+|Entrada| Test path gerado |
+|-------|------------------|
+|	'É'	|	[64, 66, 73, 74, 75, 76, 77, 96]	|
+
+<hr />
+
+### Try-catch - try
+![try-catch_try](https://github.com/williamniemiec/ExecutionFlow/blob/master/media/examples/controlFlow/try-catch_try.png?raw=true)
+
+|Entrada| Test path gerado |
+|-------|------------------|
+|		|	[30, 32, 33, 34, 35, 36, 37, 42]	|
+
+<hr />
+
+### Try-catch - catch
+![try-catch_catch](https://github.com/williamniemiec/ExecutionFlow/blob/master/media/examples/controlFlow/try-catch_catch.png?raw=true)
+
+|Entrada| Test path gerado |
+|-------|------------------|
+|		|	[47, 49, 50, 51, 52, 53]	|
+
+<hr />
+
+### Do while
+![do-while](https://github.com/williamniemiec/ExecutionFlow/blob/master/media/examples/controlFlow/do-while.png?raw=true)
+
+|Entrada| Test path gerado |
+|-------|------------------|
+|	(1,3)	|	[101, 103, 106, 107, 108, 109, 106, 107, 108, 109, 106, 107, 108, 109, 111]	|
+|	(0,99)	|	[101, 102]	|
+|	(99,0)	|	[101, 103, 104]	|
+|	(2,5)	|	[101, 103, 106, 107, 108, 109, 106, 107, 108, 109, 106, 107, 108, 109, 106, 107, 108, 109, 106, 107, 108, 109, 111]	|

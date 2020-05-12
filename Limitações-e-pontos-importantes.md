@@ -13,8 +13,7 @@
 <pre><code>	
 ...
 @Test
-public void ifElseTest3() 
-{
+public void ifElseTest3() {
 	TestClass_ControlFlow tccf = new TestClass_ControlFlow();
 	String result = tccf.ifElseMethod(2);
 	String expectedResult = "Number 2";
@@ -24,12 +23,11 @@ public void ifElseTest3()
 ...
 </code></pre>
 
-### Exemplo - não funcionaria corretamente
+### Exemplo - pode não funcionar corretamente
 <pre><code>	
 ...
 @Test
-public void ifElseTest3() 
-{
+public void ifElseTest3() {
 	TestClass_ControlFlow tccf = new TestClass_ControlFlow();
 	String result = tccf.ifElseMethod(2);
 	String expectedResult = "Number 2";
