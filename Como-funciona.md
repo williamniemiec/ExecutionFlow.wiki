@@ -91,7 +91,7 @@ Como o método else é um método que terá partes omitidas na conversão para b
 
 > &#x5f;MD5(tempo_agora)
 
-Ou seja, é pego o tempo atual, criptografa ele utilizando [MD5](https://en.wikipedia.org/wiki/MD5) e adiciona um underscore no início (já que MD5 pode gerar nomes que começam com números, e variáveis não podem começar com números). Isso tudo é feito para evitar conflitos com nomes de variáveis já declaradas. Se fosse usado, por exemplo, uma variável com nome 'x' e já existisse outra variável declarada com esse nome, isso comprometeria o código.
+Ou seja, é pego o tempo atual, criptografa ele utilizando [MD5](https://en.wikipedia.org/wiki/MD5) e adiciona um underscore no início (já que MD5 pode gerar nomes que começam com números, e variáveis não podem começar com números). Isso tudo é feito para evitar conflitos com nomes de variáveis já declaradas. Se fosse usado, por exemplo, uma variável com nome 'x' e já existisse outra variável declarada com esse nome, isso comprometeria o código. É possível ver mais exemplos de arquivos que passaram pelo pré-processamento [aqui](https://github.com/williamniemiec/ExecutionFlow/tree/master/tests/executionFlow/core/files) (arquivos que terminam com &#x5f;parsed.java são os arquivos fonte após ter passado pelo pré-processamento).
 
 7) É feito a compilação do código processado através da classe [FileCompiler](https://github.com/williamniemiec/ExecutionFlow/blob/master/src/executionFlow/core/FileCompiler.java). Após o término da compilação, o arquivo fonte original é restaurado.
 
