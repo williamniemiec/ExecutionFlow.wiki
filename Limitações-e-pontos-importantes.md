@@ -2,7 +2,10 @@
 ## Avisos importantes
 - Se o método de teste falhar (ou seja, se um assert não coincidir com o resultado esperado) o test path pode não ser gerado (será gerado até a exceção ocorrer)
 - Se ao executar o método de teste não for gerado o test path, [execute `clean` no projeto](https://github.com/williamniemiec/ExecutionFlow/wiki/Solu%C3%A7%C3%A3o-de-problemas#clean)
-- Não interrompa a execução do teste antes de ser exibida a mensagem '[INFO] Test path has been successfully computed'; caso contrário, o arquivo do código fonte pode ser comprometido. Caso isso ocorra, veja [aqui](https://github.com/williamniemiec/ExecutionFlow/wiki/Solu%C3%A7%C3%A3o-de-problemas#arquivo-fonte-comprometido) como recuperar o arquivo original.
+- Não interrompa a execução do teste antes de ser exibida a seguinte mensagem:
+> [INFO] Test path has been successfully computed'; 
+
+Caso contrário, o arquivo do código fonte pode ser comprometido. Caso isso ocorra, veja [aqui](https://github.com/williamniemiec/ExecutionFlow/wiki/Solu%C3%A7%C3%A3o-de-problemas#arquivo-fonte-comprometido) como recuperar o arquivo original.
 - Não será computado test path 2x de um mesmo método com mesmos parametros pertencente a uma mesma classe, já que resultado seria redundante
 - É obrigatório ter diretório 'src' na raiz do projeto
 - Não computa test path de metodos nativos do java (como size do lists)
