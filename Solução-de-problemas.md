@@ -17,13 +17,13 @@ Se não for gerado o test path de um ou mais métodos, talvez seja necessário e
 Caso você tenha interrompido a execução da aplicação antes de ser concluído o pré-processamento do arquivo fonte do método e este esteja comprometido (modificado devido ao pré-processamento), siga os passos abaixo para recuperar seu arquivo fonte original.
 
 #### 1) Vá no diretório onde se encontra seu arquivo fonte (nesse exemplo o arquivo fonte que se deseja recuperar se chama 'TestClass_ControlFlow.java')
-![step1](https://github.com/williamniemiec/ExecutionFlow/blob/master/media/problemsSoluction/restoreFile/metod/step1.png?raw=true)
+![step1](https://github.com/williamniemiec/ExecutionFlow/blob/master/media/problemsSoluction/restoreFile/method/step1.png?raw=true)
 
 #### 2) Exclua o arquivo fonte modificado ('TestClass_ControlFlow.java')
-![step2](https://github.com/williamniemiec/ExecutionFlow/blob/master/media/problemsSoluction/restoreFile/metod/step2.png?raw=true)
+![step2](https://github.com/williamniemiec/ExecutionFlow/blob/master/media/problemsSoluction/restoreFile/method/step2.png?raw=true)
 
 #### 3) Renomeie o arquivo 'TestClass_ControlFlow.java.original' para TestClass_ControlFlow.java
-![step3](https://github.com/williamniemiec/ExecutionFlow/blob/master/media/problemsSoluction/restoreFile/metod/step3.png?raw=true)
+![step3](https://github.com/williamniemiec/ExecutionFlow/blob/master/media/problemsSoluction/restoreFile/method/step3.png?raw=true)
 
 Após isso seu arquivo fonte estará restaurado.
 
@@ -31,10 +31,10 @@ Após isso seu arquivo fonte estará restaurado.
 Caso você tenha interrompido a execução da aplicação antes da geração dos test paths, o arquivo do método de teste ficará comprometido. Em todo local do código que existe uma anotação `@Test` terá a anotação [`@_SkipMethod`](https://github.com/williamniemiec/ExecutionFlow/blob/master/src/executionFlow/runtime/_SkipMethod.java) ao lado. Para restaurar o arquivo original:
 
 #### 1) Vá até o diretório que contem o código fonte do método de teste (nesse exemplo o nome do arquivo do método de teste é 'ControlFlowTest.java')
-![step1](https://github.com/williamniemiec/ExecutionFlow/blob/master/media/problemsSoluction/restoreFile/testMetod/step1.png?raw=true)
+![step1](https://github.com/williamniemiec/ExecutionFlow/blob/master/media/problemsSoluction/restoreFile/testMethod/step1.png?raw=true)
 
 #### 2) Exclua o arquivo fonte modificado ('ControlFlowTest.java')
-![step2](https://github.com/williamniemiec/ExecutionFlow/blob/master/media/problemsSoluction/restoreFile/testMetod/step2.png?raw=true)
+![step2](https://github.com/williamniemiec/ExecutionFlow/blob/master/media/problemsSoluction/restoreFile/testMethod/step2.png?raw=true)
 
 #### 3) Renomeie o arquivo 'ControlFlowTest.java.original' para ControlFlowTest.java
-![step3](https://github.com/williamniemiec/ExecutionFlow/blob/master/media/problemsSoluction/restoreFile/testMetod/step3.png?raw=true)
+![step3](https://github.com/williamniemiec/ExecutionFlow/blob/master/media/problemsSoluction/restoreFile/testMethod/step3.png?raw=true)
