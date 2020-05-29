@@ -28,7 +28,7 @@ Caso você tenha interrompido a execução da aplicação antes de ser concluíd
 Após isso seu arquivo fonte estará restaurado.
 
 ## Arquivo fonte do método de teste comprometido
-Caso você tenha interrompido a execução da aplicação antes da geração dos test paths, o arquivo do método de teste ficará comprometido. Em todo local do código que existe uma anotação `@Test` terá a anotação `[@&#x5f;SkipMethod](https://github.com/williamniemiec/ExecutionFlow/blob/master/src/executionFlow/runtime/_SkipMethod.java)` ao lado. Para restaurar o arquivo original:
+Caso você tenha interrompido a execução da aplicação antes da geração dos test paths, o arquivo do método de teste ficará comprometido. Em todo local do código que existe uma anotação `@Test` terá a anotação [`@_SkipMethod`](https://github.com/williamniemiec/ExecutionFlow/blob/master/src/executionFlow/runtime/_SkipMethod.java) ao lado. Para restaurar o arquivo original:
 
 #### 1) Vá até o diretório que contem o código fonte do método de teste (nesse exemplo o nome do arquivo do método de teste é 'ControlFlowTest.java')
 ![step1](https://github.com/williamniemiec/ExecutionFlow/blob/master/media/problemsSoluction/restoreFile/testMetod/step1.png?raw=true)
