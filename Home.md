@@ -23,6 +23,16 @@ Veja todas as considerações [aqui](https://github.com/williamniemiec/Execution
 - [Java 12](https://www.oracle.com/java/technologies/javase/jdk12-archive-downloads.html) ou superior
 - JUnit 4 (não compatível com JUnit 5)
 
+## Tempo de execução
+O tempo para ser computado o test path depende de três fatores:
+<ul>
+	<li>Tamanho do arquivo que contém o método a ser gerado o test path</li>
+	<li>Tamanho do arquivo que contém o método de teste do método a ser gerado o test path</li>
+	<li>Quantidade de instruções que o método executa</li>
+</ul>
+
+Os dois primeiros itens determinam o tempo de execução do [pré-processamento](https://github.com/williamniemiec/ExecutionFlow/wiki/Pr%C3%A9-processamento), enquanto que o último determina o tempo de execução da [depuração do código](https://github.com/williamniemiec/ExecutionFlow/wiki/Como-%C3%A9-computado-o-test-path#jdb).
+
 ## Restrições da aplicação
 - Cada método de teste deve possuir uma das seguintes anotações: `@Test`
 - Metodo a ser testado deve estar externo ao arquivo do metodo de teste
