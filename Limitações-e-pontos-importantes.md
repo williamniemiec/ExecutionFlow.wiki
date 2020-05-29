@@ -5,9 +5,7 @@
 - Não interrompa a execução do teste antes de ser exibida a mensagem '[INFO] Test path has been successfully computed'; caso contrário, o arquivo do código fonte pode ser comprometido. Caso isso ocorra, veja [aqui](https://github.com/williamniemiec/ExecutionFlow/wiki/Solu%C3%A7%C3%A3o-de-problemas#arquivo-fonte-comprometido) como recuperar o arquivo original.
 - Não será computado test path 2x de um mesmo método com mesmos parametros pertencente a uma mesma classe, já que resultado seria redundante
 - É obrigatório ter diretório 'src' na raiz do projeto
-- Será computado test path de todos os métodos chamados no método de teste, desde que não seja um método pertencente a uma classe builder [veja exemplo aqui]()
 - Não computa test path de metodos nativos do java (como size do lists)
-- Se uma mesma linha for executada várias vezes seguidas ela só aparecerá uma vez [ver exemplo]()
 - Chamadas de métodos realizadas na mesma linha são mais lentos de se computar test path (veja um exemplo [aqui](https://github.com/williamniemiec/ExecutionFlow/blob/master/examples/chainedCalls/ChainedMethods.java))
 - Se houver algum erro de compilação no arquivo fonte o test path não será computado
 - Não será computado test path de qualquer método que pertença a classes que contenham nome 'builder'; Além disso, não é computado test path de construtores ou blocos de inicialização
@@ -15,6 +13,18 @@
 - Se a computação do test path for interrompida antes de seu fim, o arquivo da classe de teste ficará com código alterado (todos os locais que possuem `@Test` ficarão com `@Test @executionFlow.runtime._SkipMethod`). Ao executar o mesmo teste novamente, este não será executado, visto que essa anotação que foi adicionada desativa os coletores. Veja [aqui] como restaurar o arquivo original.
 - Durante a execução do método de teste, o arquivo contendo a classe de teste sofrerá alterações. No final da execução, será restaurado o arquivo original. Se isso não acontecer, veja [aqui] como restaurar o arquivo original.
 - Mantenha a janela do eclipse ativa durante a computação do test path; caso contrário, a computação pode levar mais tempo do que o previsto
+- Será computado test path de todos os métodos chamados no método de teste, desde que não seja um método pertencente a uma classe builder
+- Se uma mesma linha for executada várias vezes seguidas ela só aparecerá uma vez
+
+#### Exemplo
+![inlineWhile](https://github.com/williamniemiec/ExecutionFlow/blob/master/media/examples/controlFlow/inlineWhile.png?raw=true)
+
+|Entrada| Linhas executadas de fato | Test path gerado |
+|-------|------------------|------------------|
+|	0	|	[156, 157]			|	[156, 157]	|
+|	1	|	[156, 156, 157]			|	[156, 157]	|
+|	2	|	[156, 156, 156, 157]		|	[156, 157]	|
+|	3	|	[156, 156, 156, 156, 157]	|	[156, 157]	|
 
 ## Limitações
 - Metodo a ser testado deve estar externo ao arquivo do metodo de teste
