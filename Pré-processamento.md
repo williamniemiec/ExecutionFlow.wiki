@@ -124,6 +124,6 @@ Ao realizar o pré-processamento, será adicionada a seguinte instrução:
 
 A função `Boolean.parseBoolean("True")` retorna true. Poderia ser qualquer outra função que retornasse true. O importante é ser uma função. Se substituirmos o código acima por um if mais simples, como `if (true) ...` o compilador irá otimizar esse código, e o if deixará de existir após a compilação.
 
-<b>OBS:</b> O código acima foi retirado [daqui](https://github.com/williamniemiec/ExecutionFlow/blob/master/src/executionFlow/core/file/parser/files/test_doWhile.java).
+<b>OBS:</b> O código acima foi retirado [daqui](https://github.com/williamniemiec/ExecutionFlow/blob/master/tests/executionFlow/core/file/parser/files/test_doWhile.java).
 
 <b>OBS:</b> Durante o pré-processamento o arquivo processado sobrescreve o arquivo original. Para evitar a perda definitiva, antes do pré-processamento o arquivo é salvo com a extensão `.original.java`. Após o término do processamento e da compilação, o arquivo original é restaurado. Caso a restauração não seja feita, veja [aqui](https://github.com/williamniemiec/ExecutionFlow/wiki/Solu%C3%A7%C3%A3o-de-problemas#arquivo-fonte-comprometido) como restaurar o arquivo original.
