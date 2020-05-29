@@ -26,7 +26,7 @@
 |----------------|-------|--------------------------------------------------|
 |	FileParser				|	`Classe abstrata`	|	Adiciona algum(ns) código(s) em um código existente se algumas condições são satisfeitas. Quem definirá tais condições serão as classes que extenderem ela	|
 |	MethodFileParser				|	`Classe`	|	Adiciona instruções de declaração e inicialização de variável em locais do código que não existem ao fazer a conversão do código para bytecode	|
-|	TestMethodFileParser				|	`Classe`	|	Adiciona a anotação  `[@&#x5f;SkipMethod](https://github.com/williamniemiec/ExecutionFlow/blob/master/src/executionFlow/runtime/_SkipMethod.java)` em todos os testes para desativar os coletores durante a execução do [JDB](https://github.com/williamniemiec/ExecutionFlow/blob/master/src/executionFlow/core/JDB.java)	|
+|	TestMethodFileParser				|	`Classe`	|	Adiciona a anotação  [`@_SkipMethod`](https://github.com/williamniemiec/ExecutionFlow/blob/master/src/executionFlow/runtime/_SkipMethod.java) em todos os testes para desativar os coletores durante a execução do [JDB](https://github.com/williamniemiec/ExecutionFlow/blob/master/src/executionFlow/core/JDB.java)	|
 
 ### executionFlow.core.file.parser.factory
 |        Nome        | Tipo |	Descrição	|
