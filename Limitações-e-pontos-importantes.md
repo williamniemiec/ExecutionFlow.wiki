@@ -105,3 +105,4 @@ public void ifElseTest3() {
 </code></pre>
 
 - O projeto precisa, obrigatoriamente, conter um diretório com o nome 'src' na raiz do projeto. Isso ocorre porque esse diretório é a referência que a aplicação usa para saber qual é o diretório raiz do projeto (não importa se essa pasta está vazia, ela apenas deve existir no diretório raiz do projeto)
+- Não é compatível com JUnit 5
