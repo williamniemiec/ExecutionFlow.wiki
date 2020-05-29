@@ -13,7 +13,7 @@
 - Se a computação do test path for interrompida antes de seu fim, o arquivo da classe de teste ficará com código alterado (todos os locais que possuem `@Test` ficarão com `@Test @executionFlow.runtime._SkipMethod`). Ao executar o mesmo teste novamente, este não será executado, visto que essa anotação que foi adicionada desativa os coletores. Veja [aqui] como restaurar o arquivo original.
 - Durante a execução do método de teste, o arquivo contendo a classe de teste sofrerá alterações. No final da execução, será restaurado o arquivo original. Se isso não acontecer, veja [aqui] como restaurar o arquivo original.
 - Mantenha a janela do eclipse ativa durante a computação do test path; caso contrário, a computação pode levar mais tempo do que o previsto
-- Será computado test path de todos os métodos chamados no método de teste, desde que não seja um método pertencente a uma classe builder
+- Será computado test path apenas dos métodos chamados no método de teste, desde que não seja um método pertencente a uma classe builder
 - Se uma mesma linha for executada várias vezes seguidas ela só aparecerá uma vez
 
 #### Exemplo
