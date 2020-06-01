@@ -110,17 +110,27 @@ Ou seja, é pego o tempo atual + número randômico entre 1 e 9999 (não incluin
 
 A exceção são as keywords `break` e `continue`, as quais, por questão de performance, adicionam uma instrução if + chamada de uma função que retorne true. Para exemplificar:
 
-<code><pre>
-...
-if (i < 0)
-	break;
-i--;
-...
-</pre></code>
+<code>
+
+	...
+	if (i < 0)
+		break;
+	i--;
+	...
+</code>
 
 Ao realizar o pré-processamento, será adicionada a seguinte instrução:
 
 > if (Boolean.parseBoolean("True")) { &lt;line&gt; }.
+
+<code>
+
+	...
+	if (i < 0)
+		if (Boolean.parseBoolean("True")) { break; }
+	i--;
+	...
+</code>
 
 A função `Boolean.parseBoolean("True")` retorna true. Poderia ser qualquer outra função que retornasse true. O importante é ser uma função. Se substituirmos o código acima por um if mais simples, como `if (true) ...` o compilador irá otimizar esse código, e o if deixará de existir após a compilação.
 
