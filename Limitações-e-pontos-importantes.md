@@ -1,12 +1,50 @@
 # Limitações e pontos importantes
 ## Avisos importantes
-- Se o método de teste falhar (ou seja, se um assert não coincidir com o resultado esperado) o test path pode não ser gerado (será gerado até a exceção ocorrer)
+- Se o método de teste falhar (ou seja, se um assert não coincidir com o resultado esperado) o test path de alguns métodos pode não ser gerado (será gerado até a exceção `AssertionError` ocorrer)
+
+#### Exemplo
+Nesse exemplo só será gerado o test path do método `tc.threePaths(1)`
+
+<code>
+
+	@Test
+	public void ThreeTestPathsTest() 
+	{
+		TestClass tc = new TestClass(99);
+		assertEquals("one", tc.threePaths(1));
+		fail();
+		assertEquals("two", tc.threePaths(2));
+		assertEquals("", tc.threePaths(3));
+	}
+</code>
+
 - Se ao executar o método de teste não for gerado o test path, [execute `clean` no projeto](https://github.com/williamniemiec/ExecutionFlow/wiki/Solu%C3%A7%C3%A3o-de-problemas#clean)
 - Não interrompa a execução do teste antes de ser exibida a seguinte mensagem:
 > [INFO] Test path has been successfully computed
 
 Caso contrário, o arquivo do código fonte pode ser comprometido. Caso isso ocorra, veja [aqui](https://github.com/williamniemiec/ExecutionFlow/wiki/Solu%C3%A7%C3%A3o-de-problemas#arquivo-fonte-comprometido) como recuperar o arquivo original.
-- Não será computado test path 2x de um mesmo método com mesmos parametros pertencente a uma mesma classe, já que resultado seria redundante
+- Não será computado mais de um test path para métodos com mesmos argumentos pertencente a uma mesma classe, já que resultado seria redundante
+
+#### Exemplo
+Nesse exemplo só será gerado um test path do método `tc.factorial(4))`, já que ele é chamado 3x usando o mesmo construtor (`TestClass`) e mesmo argumento (`4`).
+
+<code>
+
+	@Test
+	public void testFactorial() 
+	{
+		int num = 4;
+		long expectedResult = 24;
+		
+		TestClass tc = new TestClass(4);
+		long res = tc.factorial(num);
+		
+		assertEquals(expectedResult, res);
+		assertEquals(expectedResult, tc.factorial(4));
+		assertEquals(expectedResult, tc.factorial(4));
+	}
+</code>
+
 - É obrigatório ter diretório 'src' na raiz do projeto
 - Não computa test path de metodos nativos do java (como size do lists)
 - Chamadas de métodos realizadas na mesma linha são mais lentos de se computar test path (veja um exemplo [aqui](https://github.com/williamniemiec/ExecutionFlow/blob/master/examples/chainedCalls/ChainedMethods.java))
@@ -78,9 +116,9 @@ Se for testado um método que está declarado dentro do arquivo da classe de tes
 	[ERROR] This test path will be skipped
 </code>
 
-- Métodos de teste devem ter a última chave fechada ('}') em uma nova linha, não podendo ter instruções nessa linha
+- Métodos de teste devem ter a última chave fechada ('}') em uma nova linha, não podendo ter chamada de funções nessa linha
 
-### Exemplo - funciona corretamente
+### Exemplos - funcionam corretamente
 
 <code>	
 
@@ -96,8 +134,6 @@ Se for testado um método que está declarado dentro do arquivo da classe de tes
 	...
 </code>
 
-### Exemplo - pode não funcionar corretamente
-
 <code>	
 
 	...
@@ -108,6 +144,20 @@ Se for testado um método que está declarado dentro do arquivo da classe de tes
 		String expectedResult = "Number 2";
 		
 		assertEquals(expectedResult, result); }
+	...
+</code>
+
+### Exemplo - não funciona corretamente (nenhum test path é gerado)
+
+<code>	
+
+	...
+	@Test
+	public void ifElseTest3() {
+		TestClass_ControlFlow tccf = new TestClass_ControlFlow();
+		String expectedResult = "Number 2";
+		
+		assertEquals(expectedResult, tccf.ifElseMethod(2)); }
 	...
 </code>
 
