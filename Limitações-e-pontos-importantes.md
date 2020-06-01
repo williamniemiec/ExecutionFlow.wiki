@@ -3,7 +3,7 @@
 - Se o método de teste falhar (ou seja, se um assert não coincidir com o resultado esperado) o test path pode não ser gerado (será gerado até a exceção ocorrer)
 - Se ao executar o método de teste não for gerado o test path, [execute `clean` no projeto](https://github.com/williamniemiec/ExecutionFlow/wiki/Solu%C3%A7%C3%A3o-de-problemas#clean)
 - Não interrompa a execução do teste antes de ser exibida a seguinte mensagem:
-> [INFO] Test path has been successfully computed; 
+> [INFO] Test path has been successfully computed
 
 Caso contrário, o arquivo do código fonte pode ser comprometido. Caso isso ocorra, veja [aqui](https://github.com/williamniemiec/ExecutionFlow/wiki/Solu%C3%A7%C3%A3o-de-problemas#arquivo-fonte-comprometido) como recuperar o arquivo original.
 - Não será computado test path 2x de um mesmo método com mesmos parametros pertencente a uma mesma classe, já que resultado seria redundante
@@ -24,10 +24,10 @@ Caso contrário, o arquivo do código fonte pode ser comprometido. Caso isso oco
 
 |Entrada| Linhas executadas de fato | Test path gerado |
 |-------|------------------|------------------|
-|	0	|	[156, 157]			|	[156, 157]	|
-|	1	|	[156, 156, 157]			|	[156, 157]	|
-|	2	|	[156, 156, 156, 157]		|	[156, 157]	|
-|	3	|	[156, 156, 156, 156, 157]	|	[156, 157]	|
+|	0	|	[156, 158]			|	[156, 158]	|
+|	1	|	[156, 156, 158]			|	[156, 158]	|
+|	2	|	[156, 156, 156, 158]		|	[156, 158]	|
+|	3	|	[156, 156, 156, 156, 158]	|	[156, 158]	|
 
 ## Limitações
 - Metodo a ser testado deve estar externo ao arquivo do metodo de teste
