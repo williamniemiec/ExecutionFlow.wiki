@@ -38,3 +38,6 @@ Caso você tenha interrompido a execução da aplicação antes da geração dos
 
 #### 3) Renomeie o arquivo 'ControlFlowTest.java.original' para ControlFlowTest.java
 ![step3](https://github.com/williamniemiec/ExecutionFlow/blob/master/media/problemsSoluction/restoreFile/testMethod/step3.png?raw=true)
+
+
+## It is not possible to recover all backup files
