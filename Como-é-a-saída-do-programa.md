@@ -13,7 +13,7 @@ A saída consiste em exibir um header com o texto "EXPORT" seguido do padrão ci
 
 ### Arquivo
 Em arquivos será criado um diretório (por padrão será "testPaths") e nele serão criados diretórios no seguinte formato:
-> package_name/class_name.method_name(parameters)
+> package_name/class_name.method_name(parameter_types)
 
 Para exemplificar, suponha que será gerado o test path do método com essa assinatura:
 > controlFlow.TestClass_ControlFlow.ifElseMethod(int)
