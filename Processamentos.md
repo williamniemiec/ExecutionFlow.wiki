@@ -1,0 +1,157 @@
+# Processamento
+
+## <a name="pre-proc-test-method"></a> Pré-processamento do método de teste
+Antes de realizar qualquer processamento é necessário processar o arquivo contendo o método de teste. Nesse processamento, será feito duas coisas:
+<ul>
+	<li>Adicionar cláusulas try-catch para cada assert, a fim de evitar que a execução do método pare caso algum assert falhe</li>
+	<li>Converter métodos de teste JUnit 5 em JUnit 4</li>
+</ul>
+
+Veja exemplos de arquivos que passaram pelo pré-processamento [aqui](LINK_PARSED).
+
+## <a name="proc-test-method"></a> Processamento do método de teste
+Com o método de teste resultante do pré-processamento, é realizado um novo processamento no método de teste, mas dessa será feito:
+<ul>
+	<li>Adição da anotação [@executionFlow.runtime._SkipInvoker] para desabilitar os aspectos [ConstructorCollector], [MethodCollector] e [TestMethodCollector]</li>
+	<li>Remoção de instruções 'print', pois estas causam interferencia no funcionamento do JDB</li>
+</ul>
+
+Veja exemplos de arquivos que passaram por esse processamento [aqui](LINK_PARSED).
+
+## <a name="proc-method-constructor"></a> Processamento do método / construtor
+Se o JDB for executado sem nenhum tratamento, existirão várias omissões de linhas executadas. Isso ocorre porque o JDB executa o código compilado do arquivo fonte, e o compilador realiza diversas otimizações na hora de compilar. O problema é que essas otimizações eliminam certas partes do código que são uteis para o JDB ([veja mais](LINK)). A fim de burlar esse problema, é adicionada instruções nessas partes do código, pois dessa forma essas novas instruções ficarão no lugar daquelas que foram eliminadas, evitando a omissão destas linhas. No processamento são feitos os seguintes tratamentos:
+<ul>
+	<li>Tratamento de instruções 'print'*</li>
+	<li>Tratamento de declarações de métodos e construtores: </li>
+	<li>Tratamento de clausulas `if-else` e `else`</li>
+	<li>Tratamento de clausulas `try`, `catch` e `finally`</li>
+	<li>Tratamento de comandos `continue` e `break`</li>
+	<li>Tratamento de clausulas do-while</li>
+	<li>Tratamento da cláusula `switch`</li>
+	<li>Tratamento de declarações de variáveis não inicializadas</li>
+</ul>
+
+* : Nesse caso, ao invés de adicionar uma instrução, é feita a substituição de todas as instruções 'print' por `Boolean.parseBoolean("True")`, visto que print's interferem no funcionamento do JDB.
+
+
+#### Exemplo - [ControlFlowTest](https://github.com/williamniemiec/ExecutionFlow/blob/master/examples/controlFlow/ControlFlowTest.java)
+Exemplo usando um teste apenas para simplificar, sendo que `exporter` é `consoleExporter`:
+
+##### Método de teste
+<pre><code>	
+...
+@Test
+public void ifElseTest3() 
+{
+	TestClass_ControlFlow tccf = new TestClass_ControlFlow();
+	String result = tccf.ifElseMethod(2);
+	String expectedResult = "Number 2";
+	
+	assertEquals(expectedResult, result);
+}
+...
+</code></pre>
+
+##### Método a ser gerado test path - antes processamento
+<pre><code>	
+public class TestClass_ControlFlow 
+{
+	public String ifElseMethod(int num)
+	{
+		if (num < 0) {
+			return "";
+		}
+		
+		String response = "";
+		
+		if (num == 0) {
+			response = "Number zero";
+		} else if (num == 1) {
+			response = "Number one";
+		} else {
+			response = "Number "+num;
+		}
+		
+		return response;
+	}
+...
+</code></pre>
+
+##### Método a ser gerado test path - após processamento
+<pre><code>	
+public class TestClass_ControlFlow 
+{
+	public String ifElseMethod(int num)
+	{
+		if (num < 0) {
+			return "";
+		}
+		
+		String response = "";
+		
+		if (num == 0) {
+			response = "Number zero";
+		} else if (num == 1) {
+			response = "Number one";
+		} else {int _8f3728f8e712564b0f64928d936479a9=0;
+			response = "Number "+num;
+		}
+		
+		return response;
+	}
+...
+</code></pre>
+
+##### Saída
+<pre><code>	
+---------------------------------------------------------------------
+                                EXPORT                               
+---------------------------------------------------------------------
+controlFlow.ControlFlowTest.ifElseTest3()
+controlFlow.TestClass_ControlFlow.ifElseMethod(int)
+[11, 15, 17, 19, 21, 22, 25]
+</code></pre>
+
+O nome da variável usada na instrução adicionada é gerado da seguinte forma:
+
+> &#x5f;MD5(tempo_agora + (Math.random() &#42; 9999 + 1))
+
+Ou seja, é pego o tempo atual + número randômico entre 1 e 9999 (não incluindo), criptografa ele utilizando [MD5](https://en.wikipedia.org/wiki/MD5) e adiciona um underscore no início (já que MD5 pode gerar nomes que começam com números, e variáveis não podem começar com números). Isso tudo é feito para evitar conflitos com nomes de variáveis já declaradas. Se fosse usado, por exemplo, uma variável com nome 'x' e já existisse outra variável declarada com esse nome, isso comprometeria o código.
+
+<b>OBS:</b> Os casos em que há comandos `continue` e `break` são tratados diferente, por questões de eficiência. O tratamento consiste em colocar esses métodos dentro de um if que sempre é true, sendo que a condição desse if é uma chamada para uma função que sempre retorna `true`. Considere o exemplo abaixo:
+
+#### Antes processamento
+<code>
+
+	...
+	int i = 0;
+	while (true) {
+		i++;
+		if (i == 10)
+			break;
+	}
+	...
+</code>
+
+#### Após processamento
+<code>
+
+	...
+	int i = 0;
+	while (true) {
+		i++;
+		if (i == 10)
+			if (Boolean.parseBoolean("True")) {break;}
+	}
+	...
+</code>
+
+<b>OBS:</b> Não é possível colocar um booleano direto no if (como 'if(true)'), pois o compilador irá otimizar e remover essa condição.
+
+Veja mais exemplos de arquivos que passaram por esse processamento [aqui](LINK_PARSED).
+
+<b>OBS:</b> Durante o processamento o arquivo processado sobrescreve o arquivo original. Para evitar a perda definitiva, antes do processamento é salvo um backup do arquivo. Após o término do processamento e da compilação, o arquivo original é restaurado. Caso a restauração não seja feita, veja [aqui](https://github.com/williamniemiec/ExecutionFlow/wiki/Solu%C3%A7%C3%A3o-de-problemas#arquivo-fonte-comprometido) como restaurar o arquivo original.
+
+
+# <a name='compilation'></a> Compilação
+A compilação dos arquivos é feita utilizando o [AJC](https://www.eclipse.org/aspectj/doc/next/devguide/ajc-ref.html) através da classe [FileCompiler](LINK). É usado esse compilador pois ele é compatível com a compilação de aspectos.

@@ -14,7 +14,7 @@ Se não for gerado o test path de um ou mais métodos, talvez seja necessário e
 
 
 ## Arquivo fonte comprometido
-Caso você tenha interrompido a execução da aplicação antes de ser concluído o pré-processamento do arquivo fonte do método e este esteja comprometido (modificado devido ao pré-processamento), siga os passos abaixo para recuperar seu arquivo fonte original.
+Em primeiro lugar, tente clicar `F5` no arquivo para ver se ele é restaurado. Caso contrário, caso você tenha interrompido a execução da aplicação antes de ser concluído o processamento do arquivo fonte do método e este esteja comprometido (modificado devido ao pré-processamento), siga os passos abaixo para recuperar seu arquivo fonte original.
 
 #### 1) Vá no diretório onde se encontra seu arquivo fonte (nesse exemplo o arquivo fonte que se deseja recuperar se chama 'TestClass_ControlFlow.java')
 ![step1](https://github.com/williamniemiec/ExecutionFlow/blob/master/media/problemsSoluction/restoreFile/method/step1.png?raw=true)
@@ -26,6 +26,8 @@ Caso você tenha interrompido a execução da aplicação antes de ser concluíd
 ![step3](https://github.com/williamniemiec/ExecutionFlow/blob/master/media/problemsSoluction/restoreFile/method/step3.png?raw=true)
 
 Após isso seu arquivo fonte estará restaurado.
+
+<b>OBS:</b> Dependendo de qual processamento foi interrompido, pode haver vários arquivos com a extensão `.original`. Caso haja mais de um <u>para o mesmo arquivo</u>, restaure apenas o que contém o sufixo `.pre_processing.original` e delete o outro.
 
 ## Arquivo fonte do método de teste comprometido
 Caso você tenha interrompido a execução da aplicação antes da geração dos test paths, o arquivo do método de teste ficará comprometido. Em todo local do código que existe uma anotação `@Test` terá a anotação [`@_SkipMethod`](https://github.com/williamniemiec/ExecutionFlow/blob/master/src/executionFlow/runtime/_SkipMethod.java) ao lado. Para restaurar o arquivo original:
@@ -41,3 +43,7 @@ Caso você tenha interrompido a execução da aplicação antes da geração dos
 
 
 ## It is not possible to recover all backup files
+
+## Finalização JDK
+Se você parar a execução da aplicação antes dela terminar pode ocorrer de o processo da aplicação continuar executando, o que pode deixar seu computador lento. Para encerrar definitivamente a aplicação, abra o gerenciador de tarefas e finalize o processo chamado `OpenJDK Platform binary`
+![](LINK_jdk_end.png)

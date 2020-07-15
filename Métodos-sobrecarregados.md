@@ -22,7 +22,7 @@ Para métodos sobrecarregados, o test path será computado da seguinte forma:
 	[34, 35]
 </code>
 
-- Se o método sobrecarregado chamar outro método sobrecarregado desse método, o test path será computado referente ao último método sobrecarregado que foi chamado, desconsiderando o test path dos outros métodos
+- Se o método sobrecarregado chamar outro método sobrecarregado desse método, o test path será computado referente ao método que foi chamado, ou seja, referente a primeira chamada.
 
 #### Exemplo
 ##### Chamada
@@ -39,7 +39,7 @@ Para métodos sobrecarregados, o test path será computado da seguinte forma:
 	---------------------------------------------------------------------
 	overloadedMethod.OverloadTest.testOverloadedConstructor()
 	overloadedMethod.Overload.overloadedMethod()
-	[34, 35]
+	[40, 41, 42, 43]
 </code>
 
 <b>OBS:</b> Os códigos utilizados acima se encontram [aqui](https://github.com/williamniemiec/ExecutionFlow/tree/master/examples/overloadedMethod).
