@@ -29,7 +29,7 @@ Um exemplo real desse método pode ser encontrado [aqui](https://github.com/will
 > examples.builderPattern.Person$PersonBuilder()
 
 ## Métodos invocados pelo método / construtor testado
-A geração será em um arquivo CSV contendo o método / construtor testado seguido dos métodos invocados por este. O arquivo será salvo, por padrão, no mesmo diretório dos test paths: `results`, sendo que o nome do arquivo é `InvokedMethodsByTestedMethod.csv` (se for relativo a um método testado) ou `InvokedMethodsByTestedConstructor.csv` (se for relativo a um construtor testado).
+A geração será em um arquivo CSV contendo o método / construtor testado seguido dos métodos invocados por este. O arquivo será salvo, por padrão, no mesmo diretório dos test paths: `results`, sendo que o nome do arquivo é `MethodsCalledByTestedMethod.csv` (se for relativo a um método testado) ou `MethodsCalledByTestedConstructor.csv` (se for relativo a um construtor testado).
 
 ## Métodos de teste que testam o método / construtor testado
-A geração será em um arquivo CSV contendo o método / construtor testado seguido dos métodos de teste que invocam ele. O arquivo será salvo, por padrão, no mesmo diretório dos test paths: `results`, sendo que seu nome será `Invokers_TestMethods`.
+A geração será em um arquivo CSV contendo o método / construtor testado seguido dos métodos de teste que invocam ele. O arquivo será salvo, por padrão, no mesmo diretório dos test paths: `results`, sendo que seu nome será `Testers`.

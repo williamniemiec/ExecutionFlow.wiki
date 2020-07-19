@@ -1,5 +1,6 @@
 # Limitações e pontos importantes
 ## Avisos importantes
+- Não compatível com Gradle (será nas próximas versões)
 - Na primeira execução a execução pode demorar bastante tempo, principalmente quando aparecer a mensagem:
 
 > Fetching dependencies...
@@ -18,9 +19,8 @@ Caso contrário, o arquivo do código fonte pode ser comprometido. Caso isso oco
 - Durante a execução do método de teste, o arquivo contendo a classe de teste sofrerá alterações. No final da execução, será restaurado o arquivo original. Se isso não acontecer, veja [aqui](https://github.com/williamniemiec/ExecutionFlow/wiki/Solu%C3%A7%C3%A3o-de-problemas#arquivo-fonte-do-m%C3%A9todo-de-teste-comprometido) como restaurar o arquivo original.
 - Mantenha a janela do eclipse ativa durante a computação do test path; caso contrário, a computação pode levar mais tempo do que o previsto
 - Será computado test path apenas dos métodos e construtores chamados no método de teste
-- Se uma mesma linha for executada várias vezes seguidas ela só aparecerá uma vez
-- Se for exibida essa mensagem durante a execução da aplicação, apenas clique em continue (informa que o código foi alterado durante a execução)
-![eclipse_msg](LINK)
+- Se for exibida essa mensagem durante a execução da aplicação, apenas clique em  `continue`  (informa que o código foi alterado durante a execução)
+![eclipse_msg](https://github.com/williamniemiec/ExecutionFlow/raw/master/docs/img/others/eclipse_msg.png?raw=true)
 - Não modifique o arquivo fonte durante a execução da aplicação, pois oide interferir no processamento dos arquivos
 - Se um método de teste testar um método mais de uma vez, a ordem do test path dos métodos será aleatória
 
@@ -113,3 +113,5 @@ Se for testado um método que está declarado dentro do arquivo da classe de tes
 ![](IMG)
 
 - É necessário que o arquivo fonte do método / construtor que será gerado o test path esteja disponível, isto é, não basta ter apenas o arquivo compilado para gerar o test path. Por exemplo, se tiver um método pertencente a uma biblioteca baixada e só estiver disponível o arquivo compilado desse método, não será gerado o test path dele.
+
+- Se uma mesma linha for executada várias vezes seguidas ela só aparecerá uma vez

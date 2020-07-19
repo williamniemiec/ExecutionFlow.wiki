@@ -1,12 +1,12 @@
 # Exemplos
-Alguns exemplos de geração de test paths. O código fonte dos exemplos mostrados abaixo se encontram [aqui](https://github.com/williamniemiec/ExecutionFlow/blob/master/examples/controlFlow/TestClass_ControlFlow.java).
+Alguns exemplos de geração de test paths. 
 
 <hr />
 
 ### If-else
 Considere o código abaixo:
 
-![if-else](https://github.com/williamniemiec/ExecutionFlow/blob/master/media/examples/controlFlow/if-else.png?raw=true)
+![if-else](https://github.com/williamniemiec/ExecutionFlow/blob/master/docs/img/examples/controlFlow/if-else.png?raw=true)
 
 |Entrada| Test path gerado |
 |-------|------------------|
@@ -20,7 +20,7 @@ Considere o código abaixo:
 ### Switch
 Considere o código abaixo:
 
-![switch](https://github.com/williamniemiec/ExecutionFlow/blob/master/media/examples/controlFlow/switch.png?raw=true)
+![switch](https://github.com/williamniemiec/ExecutionFlow/blob/master/docs/img/examples/controlFlow/switch.png?raw=true)
 
 
 |Entrada| Test path gerado |
@@ -30,7 +30,7 @@ Considere o código abaixo:
 <hr />
 
 ### Try-catch - try
-![try-catch_try](https://github.com/williamniemiec/ExecutionFlow/blob/master/media/examples/controlFlow/try-catch_try.png?raw=true)
+![try-catch_try](https://github.com/williamniemiec/ExecutionFlow/blob/master/docs/img/examples/controlFlow/try-catch_try.png?raw=true)
 
 |Entrada| Test path gerado |
 |-------|------------------|
@@ -39,7 +39,7 @@ Considere o código abaixo:
 <hr />
 
 ### Try-catch - catch
-![try-catch_catch](https://github.com/williamniemiec/ExecutionFlow/blob/master/media/examples/controlFlow/try-catch_catch.png?raw=true)
+![try-catch_catch](https://github.com/williamniemiec/ExecutionFlow/blob/master/docs/img/examples/controlFlow/try-catch_catch.png?raw=true)
 
 |Entrada| Test path gerado |
 |-------|------------------|
@@ -48,7 +48,7 @@ Considere o código abaixo:
 <hr />
 
 ### Do while
-![do-while](https://github.com/williamniemiec/ExecutionFlow/blob/master/media/examples/controlFlow/do-while.png?raw=true)
+![do-while](https://github.com/williamniemiec/ExecutionFlow/blob/master/docs/img/examples/controlFlow/do-while.png?raw=true)
 
 |Entrada| Test path gerado |
 |-------|------------------|

@@ -1,67 +1,98 @@
-# Classes, Interfaces e Aspectos
+# Classs, Interfaces e Aspectos
+
+![UML diagram](https://github.com/williamniemiec/ExecutionFlow/blob/master/docs/uml/UML.png?raw=true)
+
+<b>OBS:</b> Não esta representada as classes do pacote [executionFlow.util](https://github.com/williamniemiec/ExecutionFlow/tree/master/src/executionFlow/util) para evitar que o diagrama fique poluido - com pouco legibilidade.
 
 ### executionFlow
 
 |        Nome        | Tipo |	Descrição	|
 |----------------|-------|--------------------------------------------------|
-|	ExecutionFlow		|	`Classe`	|	Computa test path para métodos coletados. Essa é a classe principal da aplicação	|
+|	Analyzer					|	`Class`			|	Computa test path de um invocado a partir usando depuração. Além disso, registra os métodos chamados pelo invocado	|
+|	ConstructorExecutionFlow	|	`Class`			|	Gera dados* para construtores coletados	|
+|	ExecutionFlow				|	`Abstract class`	|	Gera dados* para invocados coletados	|
+|	MethodExecutionFlow			|	`Class`			|	Gera dados* para invocados coletados 	|
 
+* : Os dados gerados são:
 
-### executionFlow.core
+<ul>
+	<li>Test path</li>
+	<li>Métodos chamados por pelo método</li>
+	<li>Métodos de teste que chamam esse método</li>
+</ul>
 
-|        Nome        | Tipo |	Descrição	|
-|----------------|-------|--------------------------------------------------|
-|	JDB				|	`Classe`	|	Computa test path via debug	|
-
-
-### executionFlow.core.file
-|        Nome        | Tipo |	Descrição	|
-|----------------|-------|--------------------------------------------------|
-|	FileCompiler				|	`Classe`	|	Compila arquivos java (.java -> .class)	|
-|	FileEncoding				|	`Enumeração`	|	Contém codificações de arquivos suportados pelo pré-processamento	|
-|	FileManager				|	`Classe`	|	Responsável pelo gerenciamento da classe FileCompiler e da classe FileParser	|
-
-### executionFlow.core.file.parser
-|        Nome        | Tipo |	Descrição	|
-|----------------|-------|--------------------------------------------------|
-|	FileParser				|	`Classe abstrata`	|	Adiciona algum(ns) código(s) em um código existente se algumas condições são satisfeitas. Quem definirá tais condições serão as classes que extenderem ela	|
-|	MethodFileParser				|	`Classe`	|	Adiciona instruções de declaração e inicialização de variável em locais do código que não existem ao fazer a conversão do código para bytecode	|
-|	TestMethodFileParser				|	`Classe`	|	Adiciona a anotação  [`@_SkipMethod`](https://github.com/williamniemiec/ExecutionFlow/blob/master/src/executionFlow/runtime/_SkipMethod.java) em todos os testes para desativar os coletores durante a execução do [JDB](https://github.com/williamniemiec/ExecutionFlow/blob/master/src/executionFlow/core/JDB.java)	|
-
-### executionFlow.core.file.parser.factory
-|        Nome        | Tipo |	Descrição	|
-|----------------|-------|--------------------------------------------------|
-|	FileParserFactory				|	`Classe abstrata`	|	Gerador de classes do tipo [FileParser](https://github.com/williamniemiec/ExecutionFlow/blob/master/src/executionFlow/core/file/parser/FileParser.java) 	|
-|	MethodFileParserFactory				|	`Classe`	|	Gerador de classe [MethodFileParser](https://github.com/williamniemiec/ExecutionFlow/blob/master/src/executionFlow/core/file/parser/MethodFileParser.java)	|
-|	TestMethodFileParserFactory				|	`Classe`	|	Gerador de classe [TestMethodFileParser](https://github.com/williamniemiec/ExecutionFlow/blob/master/src/executionFlow/core/file/parser/TestMethodFileParser.java)	|
+### executionFlow.dependency
+|	DependencyExtractor	|		`Interface`		|	Extrai dependencias de projetos	|
+|	DependencyManager	|		`Class`		|	Responsável por reunir dependencias de projetos	|
+|	GradleDependencyExtractor	|		`Class`		|	Extrai dependencias de projetos Gradle	|
+|	MavenDependencyExtractor	|		`Class`		|	Extrai dependencias de projetos Maven	|
 
 ### executionFlow.exporter
-|        Nome        | Tipo |	Descrição	|
-|----------------|-------|--------------------------------------------------|
-|	ConsoleExporter			|	`Classe`	|	Exporta os resultados para o console	|
-|	ExporterExecutionFlow	|	`Interface`	|	Responsável por exportar os resultados obtidos na classe `ExecutionFlow` |
-|	FileExporter			|	`Classe`	|	Exporta os resultados para um arquivo	|
+|	ConsoleExporter			|	`Class`	|	Exporta os resultados para o console	|
+|	ExporterExecutionFlow	|	`Interface`	|	Responsável por exportar os resultados obtidos na Class `ExecutionFlow` |
+|	FileExporter			|	`Class`	|	Exporta os resultados para um arquivo	|
+|	MethodsCalledByTestedInvokedExporter	|		`Class`	|	Exporta a assinatura de métodos chamados por um invocado testado em um arquivo CSV	|
+|	TestedInvokedExporter	|		`Class`		|	Exporta invocados junto com os métodos de teste que testam eles	|
+|	TestPathExportType	|		`Enumeration`		|	Contém todos os tipos de exportação de test path	|
 
-<b>OBS:</b> Ambas as classes implementam a interface `ExporterExecutionFlow`
+<b>OBS:</b> Ambas as Classs implementam a interface `ExporterExecutionFlow`
 
 ### executionFlow.info
+|	CollectorInfo	|		`Class`		|	Armazena informações sobre um método, construtor e método de teste	|
+|	ConstructorInvokedInfo	|		`Class`		|	Armazena informações sobre um construtor	|
+|	InvokedInfo	|		`Class`		|	Armazena informações sobre um invocado	|
+|	MethodInvokedInfo	|		`Class`		|	Armazena informações sobre um método	|
 
-|        Nome        | Tipo |	Descrição	|
-|----------------|-------|--------------------------------------------------|
-|	ClassConstructorInfo	|	`Classe`	|	Armazena informações sobre um construtor de uma classe	|
-|	ClassMethodInfo			|	`Classe`	|	Armazena informações sobre um método de uma classe	|
-|	CollectorInfo			|	`Classe`	|	Armazena informações sobre o método de uma classe junto com seu respectivo construtor (se for um método não estático) e sua ordem de invocação (para o caso de métodos encadeados)	|
-|	SignaturesInfo			|	`Classe`	|	Armazena a assinatura do método de teste de um método bem como a sua assinatura	|
+### executionFlow.io
+|	FileCompiler	|		`Class`		|	Responsável por compilar arquivos Java	|
+|	FileEncoding	|		`Enumeration`		|	Contém codificações de arquivos suportadas pela aplicação	|
+|	FileManager	|		`Class`		|	Responsável por gerenciar o processamento e compilação de um arquivo 	|
+|	FilesManager	|		`Class`		|	Responsável por gerenciar o processamento e compilação arquivos. É sua responsabilidade não realizar processamento em arquivos que já foram processados	|
+|	ProcessorType	|		`Enumeration`		|	Contém todos os tipos de processamento de arquivo	|
+
+### executionFlow.io.processor
+|	FileProcessor	|		`Abstract class`		|	Um processador de arquivo irá adicionar ou substituir trechos de código que satisfizerem uma determianda condição. Quem definirá esas condições serão as classes que implementarem essa classe	|
+|	InvokedFileProcessor	|		`Class`		|	Processa arquivos java adicionando instruções em trechos do código que deixam de existir ao serem compilados. Além disso, substitui chamadas para métoros print por outro método que não interfere no funcionamento do código	|
+|	PreTestMethodFileProcessor	|		`Class`		|	Responsável pelo pré-processamento do método de teste. Lida com exceções nos assert's e converte testes JUnit 5 em JUnit 4	|
+|	TestMethodFileProcessor	|		`Class`		|	Processa arquivos de teste adicionando [executionFlow.runtime.\_SkipInvoked](https://github.com/williamniemiec/ExecutionFlow/blob/master/src/runtime/_SkipInvoked.java) para desativar os coletores durante a execução do [Analyzer](https://github.com/williamniemiec/ExecutionFlow/blob/master/src/executionFlow/Analyzer.java). Além disso, remove chamadas para métodos print	|
+
+### executionFlow.io.processor.factory
+|	FileProcessorFactory	|		`Class`		|	Gera classes do tipo [FileProcessor](https://github.com/williamniemiec/ExecutionFlow/blob/master/src/io/processor/FileProcessor.java)	|
+|	InvokerFileProcessorFactory	|		`Class`		|	Gera classes do tipo [InvokerFileProcessor](https://github.com/williamniemiec/ExecutionFlow/blob/master/src/io/processor/InvokerFileProcessor.java)	|
+|	PreTestMethodFileProcessorFactory	|		`Class`		|	Gera classes do tipo [PreTestMethodFileProcessor](https://github.com/williamniemiec/ExecutionFlow/blob/master/src/io/processor/PreTestMethodFileProcessor.java)	|
+|	TestMethodFileProcessorFactory	|		`Class`		|	Gera classes do tipo [TestMethodFileProcessor](https://github.com/williamniemiec/ExecutionFlow/blob/master/src/io/processor/TestMethodFileProcessor.java)	|
 
 ### executionFlow.runtime
+|	\_SkipInvoked	|		`Annotation`		|	Anotação de uso interna. Quando um invocado possui essa anotação, alguns coletores* são desativados para ele	|
+|	CollectCalls	|		`Annotation`		|	Quando um invocado tiver essa anotação, a assinatura dos métodos chamados dentro dele serão coletados	|
+|	isRepeatedTest	|		`Annotation`		|	Anotação de uso interna. Usada para indicar que um repeated test (JUnit 5) foi convertido para JUnit 4	|
+|	SkipCollection	|		`Annotation`		|	Quando uma classe tiver essa anotação, todos os construtores serão desativados para ela	|
+|	SkipInvoked	|		`Annotation`		|	Quando um invocado possui essa anotação, alguns coletores* são desativados para ele	|
 
-|        Nome        | Tipo |	Descrição	|
-|----------------|-------|--------------------------------------------------|
-|	_SkipMethod.java 				|`Anotação`|	Anotação usada para indicar que um método de teste deve ser ignorado pelos coletores. <b>Ela deve ser usada exclusivamente pela classe [MethodFileParser](https://github.com/williamniemiec/ExecutionFlow/blob/master/src/executionFlow/core/file/parser/MethodFileParser.java)</b>	|
-|	CollectorExecutionFlow	|	`Classe`			|	Classe auxiliar usada para extrair os dados coletados que serão relevantes para a classe `ExecutionFlow`	|
-|	ConstructorCollector	|	`Aspecto`			|	Captura instanciação de classes	|
-|	MethodCollector			|	`Aspecto`			|	Captura todos os métodos com a anotação `@Test`, incluindo chamadas a outros métodos dentro deles. Ela não considera métodos nativos do java	|
-|	RuntimeCollector		|	`Aspecto abstrato`	|	Responsável pela coleta de dados e construtores de classes usadas nos testes	|
-|	SkipCollection			|	`Anotação`			|	Anotação usada para indicar que uma classe não deve ter seus métodos coletados (será ignorada pelos coletores)	|
-|	SkipMethod			|	`Anotação`			|	Anotação usada para indicar que um método de teste deve ser ignorado pelos coletores |
-|	TestMethodCollector		|	`Aspecto`			|	Captura todos os métodos com a anotação `@Test`, ignorando chamadas a outros métodos dentro deles. Ela não considera métodos nativos do java	|
+* : Esses coletores são:
+<ul>
+ 	<li>[ConstructorCollector](https://github.com/williamniemiec/ExecutionFlow/blob/master/src/runtime/collector/ConstructorCollector.aj)</li>
+ 	<li>[MethodCollector](https://github.com/williamniemiec/ExecutionFlow/blob/master/src/runtime/collector/MethodCollector.aj)</li>
+ 	<li>[TestMethodCollector](https://github.com/williamniemiec/ExecutionFlow/blob/master/src/runtime/collector/TestMethodCollector.aj)</li>
+ </ul>
+
+### executionFlow.runtime.collector
+|	CollectorExecutionFlow	|		`Class`		|	Classe auxiliar usada para extrair dados relevantes de coletores que serão usados posteriormente pela aplicação	|
+|	ConstructorCollector	|		`Class`		|	Coleta informações sobre construtores usados em métodos de teste	|
+|	MethodCalls	|		`Class`		|	Coleta métodos 	chamados dentro de um invocado |
+|	MethodCollector	|		`Class`		|	Coleta informações sobre métodos usados em métodos de teste	|
+|	RuntimeCollector	|		`Class`		|	Responsável por coletar dados de invocados	|
+|	TestMethodCollector	|		`Class`		|	Executa em cada método de teste	|
+
+### executionFlow.util
+|	Checkpoint	|		`Class`		|	Um checkpoint é um marcador de método e classe, e é usado quando se deseja que um trecho de código, mesmo se executado por vários processos independentes, seja executado apenas uma vez	|
+|	ConsoleOutput	|		`Class`		|	Responsável por exibir informações no console	|
+|	CSV	|		`Class`		|	Responsável por ler e escrever em arquivos CSV	|
+|	CurlyBracketBalance	|		`Class`		|	Saldo de chaves, onde seu saldo é calculado da seguinte forma: saldo atual - quantidade de chaves abertas ('{') - quantidade de chaves fechadas ('}')	|
+|	DataUtils	|		`Class`		|	Contém métodos que realizam manipulações de dados 	|
+|	JDB 		|		`Class`		|	API do JDB (Java debugger)	 |
+|	JUnit4Runner	|		`Class`		|	Responsável por executar testes JUnit 4	|
+|	Pair	|		`Class`		|	Representa pares de 2 elementos, sendo baseada no [std::pair](https://www.geeksforgeeks.org/pair-in-cpp-stl/), do C++.	|
+
+
+<b>Invocado:</b> Pode ser um método ou um construtor.
