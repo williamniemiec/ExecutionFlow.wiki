@@ -5,10 +5,10 @@ Para métodos sobrecarregados, o test path será computado da seguinte forma:
 
 #### Exemplo
 ##### Chamada
-![overload_call](https://github.com/williamniemiec/ExecutionFlow/blob/master/media/examples/overload/overload_call.png?raw=true)
+![overload_call](https://github.com/williamniemiec/ExecutionFlow/blob/master/docs/img/examples/overload/overload_call.png?raw=true)
 
 ##### Método
-![overload_method](https://github.com/williamniemiec/ExecutionFlow/blob/master/media/examples/overload/overload_method.png?raw=true)
+![overload_method](https://github.com/williamniemiec/ExecutionFlow/blob/master/docs/img/examples/overload/overload_method.png?raw=true)
 
 #### Output
 
@@ -26,10 +26,10 @@ Para métodos sobrecarregados, o test path será computado da seguinte forma:
 
 #### Exemplo
 ##### Chamada
-![overload_call2](https://github.com/williamniemiec/ExecutionFlow/blob/master/media/examples/overload/overload_call2.png?raw=true)
+![overload_call2](https://github.com/williamniemiec/ExecutionFlow/blob/master/docs/img/examples/overload/overload_call2.png?raw=true)
 
 ##### Método
-![overload_method](https://github.com/williamniemiec/ExecutionFlow/blob/master/media/examples/overload/overload_method.png?raw=true)
+![overload_method](https://github.com/williamniemiec/ExecutionFlow/blob/master/docs/img/examples/overload/overload_method.png?raw=true)
 
 #### Output
 <code>
@@ -42,4 +42,4 @@ Para métodos sobrecarregados, o test path será computado da seguinte forma:
 	[40, 41, 42, 43]
 </code>
 
-<b>OBS:</b> Os códigos utilizados acima se encontram [aqui](https://github.com/williamniemiec/ExecutionFlow/tree/master/examples/overloadedMethod).
+<b>OBS:</b> Os códigos utilizados acima se encontram [aqui](https://github.com/williamniemiec/ExecutionFlow/tree/master/examples/examples/overloadedMethod).
