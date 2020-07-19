@@ -11,7 +11,7 @@ Já no arquivo a saída será:
 - Test paths do método testado
 
 ### Console
-A saída consiste em exibir um header com o texto "EXPORT" seguido do padrão citado acima. Um exemplo pode ser visto [aqui](https://github.com/williamniemiec/ExecutionFlow/tree/master/examples#Exemplo).
+A saída consiste em exibir um header com o texto "EXPORT" seguido do padrão citado acima. Um exemplo pode ser visto [aqui](https://github.com/williamniemiec/ExecutionFlow#exemplo-de-sa%C3%ADda---simpletestpath).
 
 ### Arquivo
 Em arquivos será criado um diretório (por padrão será `results`) e nele serão criados diretórios no seguinte formato:
@@ -23,9 +23,9 @@ Para exemplificar, suponha que será gerado o test path do método com essa assi
 Os test paths desse método serão postos nesse diretório:
 > testPaths/controlFlow/TestClass_ControlFlow.ifElseMethod(int)
 
-Um exemplo real desse método pode ser encontrado [aqui](https://github.com/williamniemiec/ExecutionFlow/tree/master/testPaths/controlFlow/TestClass_ControlFlow.ifElseMethod(int)).
+Um exemplo real desse método pode ser encontrado [aqui](https://github.com/williamniemiec/ExecutionFlow/tree/master/examples/results/examples/controlFlow/TestClass_ControlFlow.ifElseMethod(int)).
 
-<b>OBS:</b> A assinatura de classes internas contém o símbolo `$` para separar o nome da classe externa com o nome da classe interna. Pegando [essa classe](LINK_BUILDER_CLASS) como exemplo, a assinatura da classe interna `PersonBuilder` terá a seguinte assinatura:
+<b>OBS:</b> A assinatura de classes internas contém o símbolo `$` para separar o nome da classe externa com o nome da classe interna. Pegando [essa classe](https://github.com/williamniemiec/ExecutionFlow/blob/master/examples/examples/builderPattern/Person.java) como exemplo, a assinatura da classe interna `PersonBuilder` terá a seguinte assinatura:
 > examples.builderPattern.Person$PersonBuilder()
 
 ## Métodos invocados pelo método / construtor testado
