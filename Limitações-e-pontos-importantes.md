@@ -20,7 +20,8 @@ Caso contrário, o arquivo do código fonte pode ser comprometido. Caso isso oco
 - Mantenha a janela do eclipse ativa durante a computação do test path; caso contrário, a computação pode levar mais tempo do que o previsto
 - Será computado test path apenas dos métodos e construtores chamados no método de teste
 - Se for exibida essa mensagem durante a execução da aplicação, apenas clique em  `continue`  (informa que o código foi alterado durante a execução)
-![eclipse_msg](https://github.com/williamniemiec/ExecutionFlow/raw/master/docs/img/others/eclipse_msg.png?raw=true)
+![eclipse_msg](https://github.com/williamniemiec/ExecutionFlow/raw/master/docs/img/others/eclipse_msg.PNG?raw=true)
+
 - Não modifique o arquivo fonte durante a execução da aplicação, pois oide interferir no processamento dos arquivos
 - Se um método de teste testar um método mais de uma vez, a ordem do test path dos métodos será aleatória. 
 
