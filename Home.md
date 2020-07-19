@@ -1,5 +1,6 @@
-![](https://github.com/williamniemiec/ExecutionFlow/blob/master/media/logo/logo.jpg?raw=true)
-Aplicação que tem por objetivo exibir o caminho de teste (test path) de métodos de teste feitos com o JUnit.
+![](https://github.com/williamniemiec/ExecutionFlow/blob/master/docs/img/logo/logo.jpg?raw=true)
+
+<h4 align='center'> Aplicação que tem por objetivo exibir o caminho de teste (test path) de métodos de teste feitos com o JUnit. </h4>
 
 <hr />
 
@@ -27,4 +28,4 @@ O tempo para ser computado o test path depende de três fatores:
 	<li>Quantidade de instruções que o método executa</li>
 </ul>
 
-Os dois primeiros itens estão relacionados com [o pré-processamento e o processamento que é feito](LINK), enquanto que o último está relacionado com o tempo de execução da [depuração do código](https://github.com/williamniemiec/ExecutionFlow/wiki/Como-%C3%A9-computado-o-test-path#jdb).
+Os dois primeiros itens estão relacionados com [o pré-processamento e o processamento que é feito](https://github.com/williamniemiec/ExecutionFlow/wiki/Processamentos), enquanto que o último está relacionado com o tempo de execução da [depuração do código](https://github.com/williamniemiec/ExecutionFlow/wiki/Como-%C3%A9-computado-o-test-path#jdb).
