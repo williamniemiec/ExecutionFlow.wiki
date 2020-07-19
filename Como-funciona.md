@@ -1,7 +1,7 @@
 # Como funciona?
 
 ### Etapa 1
-Ao executar um teste JUnit, o aspecto [TestMethodCollector](https://github.com/williamniemiec/ExecutionFlow/blob/master/src/runtime/collector/TestMethodCollector.aj) irá pegar informações a respeito do método de teste. Dentre elas:
+Ao executar um teste JUnit, o aspecto [TestMethodCollector](https://github.com/williamniemiec/ExecutionFlow/blob/master/src/executionFlow/runtime/collector/TestMethodCollector.aj) irá pegar informações a respeito do método de teste. Dentre elas:
 
 <ul>
 	<li>Path do arquivo compilado</li>
@@ -17,10 +17,10 @@ Após isso é feito o pré-processamento do método de teste, o qual consiste no
 3) [Pré-processamento](https://github.com/williamniemiec/ExecutionFlow/wiki/processamentos#pre-proc-test-method) do arquivo
 4) [Compilação](https://github.com/williamniemiec/ExecutionFlow/wiki/processamentos#compilation) do arquivo
 
-Ao final, a aplicação então é reiniciada para que a aplicação atue com base no arquivo que foi processado. Como não é possível reiniciar a aplicação, é criado um novo processo, via CMD, para executar o método de teste. Isso é feito pela classe [JUnit4Runner](https://github.com/williamniemiec/ExecutionFlow/blob/master/src/util/JUnit4Runner.java).
+Ao final, a aplicação então é reiniciada para que a aplicação atue com base no arquivo que foi processado. Como não é possível reiniciar a aplicação, é criado um novo processo, via CMD, para executar o método de teste. Isso é feito pela classe [JUnit4Runner](https://github.com/williamniemiec/ExecutionFlow/blob/master/src/executionFlow/util/JUnit4Runner.java).
 
 ### Etapa 2
-Para cada método não nativo do Java que é invocado dentro desse teste, são coletadas informações a respeito dele pelo aspecto [MethodCollector](https://github.com/williamniemiec/ExecutionFlow/blob/master/src/runtime/collector/MethodCollector.aj). Dentre elas:
+Para cada método não nativo do Java que é invocado dentro desse teste, são coletadas informações a respeito dele pelo aspecto [MethodCollector](https://github.com/williamniemiec/ExecutionFlow/blob/master/src/executionFlow/runtime/collector/MethodCollector.aj). Dentre elas:
 
 <ul>
 	<li>Path do arquivo compilado</li>
@@ -28,17 +28,17 @@ Para cada método não nativo do Java que é invocado dentro desse teste, são c
 	<li>Assinatura do método</li>
 	<li>Nome do método</li>
 	<li>Tipo de retorno do método*</li>
-	<li>Tipos dos parametros do método*</li>
+	<li>Tipos dos parâmetros do método*</li>
 	<li>Argumentos do método*</li>
 	<li>Linha do método de teste que invoca o método</li>
 </ul>
 
-O mesmo é feito com construtores utilizados no método de teste. Ignorando os construtores de objetos nativos, é coletado, através do aspecto [ConstructorCollector](https://github.com/williamniemiec/ExecutionFlow/blob/master/src/runtime/collector/ConstructorCollector.aj), as seguintes informações:
+O mesmo é feito com construtores utilizados no método de teste. Ignorando os construtores de objetos nativos, é coletado, através do aspecto [ConstructorCollector](https://github.com/williamniemiec/ExecutionFlow/blob/master/src/executionFlow/runtime/collector/ConstructorCollector.aj), as seguintes informações:
 <ul>
 	<li>Path do arquivo compilado</li>
 	<li>Path do arquivo fonte</li>
 	<li>Assinatura do construtor</li>
-	<li>Tipos dos parametros do construtor*</li>
+	<li>Tipos dos parâmetros do construtor*</li>
 	<li>Argumentos do construtor*</li>
 	<li>Linha do método de teste que invoca o construtor</li>
 </ul>
@@ -46,7 +46,7 @@ O mesmo é feito com construtores utilizados no método de teste. Ignorando os c
 
 * : Funcionalidade que não tem utilidade atualmente mas pode ser util no futuro
 
-Essas informações são 'empacotadas' para posterior uso. Esse 'enpacotamento' é feita através do [CollectorInfo](https://github.com/williamniemiec/ExecutionFlow/blob/master/src/info/CollectorInfo.java), o qual é capaz de armazenar informações de método, de construtor e do método de teste que os invoca. Apesar de ter a capacidade de armazenar informações sobre método, construtor e método de teste, a aplicação usa apenas um dos dois primeiros junto com o método de teste que o invoca. Ou seja, se existe um método M que pertence ao contrutor C e que é invocado pelo método de teste T, será criado dois 'pacotes' / CollectorInfo: um contendo M e T e o outro contendo C e T.
+Essas informações são 'empacotadas' para posterior uso. Esse 'empacotamento' é feita através do [CollectorInfo](https://github.com/williamniemiec/ExecutionFlow/blob/master/src/executionFlow/info/CollectorInfo.java), o qual é capaz de armazenar informações de método, de construtor e do método de teste que os invoca. Apesar de ter a capacidade de armazenar informações sobre método, construtor e método de teste, a aplicação usa apenas um dos dois primeiros junto com o método de teste que o invoca. Ou seja, se existe um método M que pertence ao construtor C e que é invocado pelo método de teste T, será criado dois 'pacotes' / CollectorInfo: um contendo M e T e o outro contendo C e T.
 A fim de ser compatível com chamadas encadeadas na mesma linha, os 'pacotes' / instâncias de CollectorInfo são armazenadas em um Map contendo como chave a linha em que o método / construtor foi invocado e como conteúdo uma lista de CollectorInfo, pois em uma mesma linha podem ser invocados vários métodos / construtores.
 
 ### Etapa 3
@@ -54,15 +54,15 @@ Após coletar todos os construtores e métodos invocados pelo método de teste, 
 <ul>
 	<li>Se o arquivo do método de teste não foi processado:
 		1) Backup do arquivo fonte e compilado;
-		2) [Processamento](LINK_proc_tes) do arquivo de teste;
-		3) [Compilação](LINK) do arquivo.
+		2) [Processamento](https://github.com/williamniemiec/ExecutionFlow/wiki/Processamentos) do arquivo de teste;
+		3) [Compilação](https://github.com/williamniemiec/ExecutionFlow/wiki/Processamentos#-compila%C3%A7%C3%A3o) do arquivo.
 	</li>
 	<li>Se o arquivo do método / construtor não foi processado:
 		1) Backup do arquivo fonte e compilado;
-		2) [Processamento](LINK_proc_inv) do arquivo contendo o método / construtor;
-		3) [Compilação](LINK) do arquivo.
+		2) [Processamento](https://github.com/williamniemiec/ExecutionFlow/wiki/Processamentos) do arquivo contendo o método / construtor;
+		3) [Compilação](https://github.com/williamniemiec/ExecutionFlow/wiki/Processamentos#-compila%C3%A7%C3%A3o) do arquivo.
 	</li>
-	<li>Execução do arquivo processado através da classe [JDB]() - Java Debugger</li>
+	<li>Execução do arquivo processado através da classe [JDB](https://github.com/williamniemiec/ExecutionFlow/blob/master/src/executionFlow/util/JDB.java) - Java Debugger</li>
 </ul>
 
 
@@ -73,7 +73,7 @@ Durante a execução do JDB é feito principalmente duas coisas: computação do
 2) Executa JDB no método de teste que invoca o método / construtor
 3) Ao atingir o breakpoint, será executado o comando `Step into` e, enquanto estiver no método, `Step over`. A cada `Step over` será pego a linha que está sendo executada. Ao retornar do método, será dado o comando `Cont`. Se atingir o mesmo breakpoint novamente (método está sendo chamado em uma iteração), repete o mesmo procedimento.
 
-Durante a execução do JDB é realizada a coleta dos métodos que são invocados pelo método / construtor testado. Essa coleta é feita pelo aspecto [MethodCallsCollector](https://github.com/williamniemiec/ExecutionFlow/blob/master/src/runtime/collector/MethodCallsCollector.aj). Ao final da execução do JDB estarão disponíveis duas informações:
+Durante a execução do JDB é realizada a coleta dos métodos que são invocados pelo método / construtor testado. Essa coleta é feita pelo aspecto [MethodCallsCollector](https://github.com/williamniemiec/ExecutionFlow/blob/master/src/executionFlow/runtime/collector/MethodCallsCollector.aj). Ao final da execução do JDB estarão disponíveis duas informações:
 <ul>
 	<li>Test path do método / construtor</li>
 	<li>Métodos invocados pelo método / construtor</li>
@@ -92,7 +92,7 @@ Se houverem mais métodos de teste, repete a etapa 2; senão, restaura os arquiv
 
 # Apendice
 ## <a name="checkpoint"></a> Checkpoint
-[Checkpoint] serve para detectar se um trecho do programa já foi executado por outro que está executando. Por exemplo, suponha que existam 2 programas, P1 e P2, e ambos executam o mesmo trecho de um código. Considere que ambos rodem em processos separados e suponha que o objetivo seja permitir que apenas o programa P1 execute esse trecho, e quando o P2 chegar nele, não execute esse código. O que é feito então é cercar esse trecho com um if cuja condição é verificar se o checkpoint não está ativo. Se entrar no if, ativa o checkpoint e executa o trecho de código. Quando P2 tentar executar esse código, não conseguirá, pois a condição do if será false.
+[Checkpoint](https://github.com/williamniemiec/ExecutionFlow/blob/master/src/executionFlow/util/Checkpoint.java) serve para detectar se um trecho do programa já foi executado por outro que está executando. Por exemplo, suponha que existam 2 programas, P1 e P2, e ambos executam o mesmo trecho de um código. Considere que ambos rodem em processos separados e suponha que o objetivo seja permitir que apenas o programa P1 execute esse trecho, e quando o P2 chegar nele, não execute esse código. O que é feito então é cercar esse trecho com um if cuja condição é verificar se o checkpoint não está ativo. Se entrar no if, ativa o checkpoint e executa o trecho de código. Quando P2 tentar executar esse código, não conseguirá, pois a condição do if será false.
 Em resumo, possui o trecho de código ficaria assim:
 
 <code>
