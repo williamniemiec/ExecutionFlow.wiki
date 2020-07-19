@@ -9,14 +9,14 @@ Antes de realizar qualquer processamento é necessário processar o arquivo cont
 
 Veja exemplos de arquivos que passaram pelo pré-processamento [aqui](https://github.com/williamniemiec/ExecutionFlow/tree/master/test/executionFlow/io/processor/files/PreTestMethodFileProcessorTest).
 
-* : Isso é feito pois a aplicação não é compatível de forma nativa com o JUnit 5. Isso porque houve problemas na utilização da [API do JUnit 5](https://junit.org/junit5/docs/current/user-guide/#running-tests-console-launcher) durante a execução da aplicação. Portanto, o que é feito é converter testes JUnit 5 em JUni4 para que a aplicação execute os testes JUnit 5 com a API do JUnit 4.
+\* : Isso é feito pois a aplicação não é compatível de forma nativa com o JUnit 5. Isso porque houve problemas na utilização da [API do JUnit 5](https://junit.org/junit5/docs/current/user-guide/#running-tests-console-launcher) durante a execução da aplicação. Portanto, o que é feito é converter testes JUnit 5 em JUni4 para que a aplicação execute os testes JUnit 5 com a API do JUnit 4.
 
 ## <a name="proc-test-method"></a> Processamento do método de teste
 Com o método de teste resultante do pré-processamento, é realizado um novo processamento no método de teste, mas dessa será feito:
-<ul>
-	<li>Adição da anotação [@executionFlow.runtime._SkipInvoker] para desabilitar os aspectos [ConstructorCollector], [MethodCollector] e [TestMethodCollector]</li>
-	<li>Remoção de instruções 'print', pois estas causam interferencia no funcionamento do JDB</li>
-</ul>
+
+* Adição da anotação [@executionFlow.runtime._SkipInvoked](https://github.com/williamniemiec/ExecutionFlow/blob/master/src/executionFlow/runtime/_SkipInvoked.java) para desabilitar os aspectos [ConstructorCollector](https://github.com/williamniemiec/ExecutionFlow/blob/master/src/executionFlow/runtime/collector/ConstructorCollector.aj), [MethodCollector](https://github.com/williamniemiec/ExecutionFlow/blob/master/src/executionFlow/runtime/collector/MethodCollector.aj) e [TestMethodCollector](https://github.com/williamniemiec/ExecutionFlow/blob/master/src/executionFlow/runtime/collector/TestMethodCollector.aj)</li>
+* Remoção de instruções 'print', pois estas causam interferencia no funcionamento do JDB</li>
+
 
 Veja exemplos de arquivos que passaram por esse processamento [aqui](https://github.com/williamniemiec/ExecutionFlow/tree/master/test/executionFlow/io/processor/files/TestMethodFileProcessorTest).
 
@@ -33,7 +33,7 @@ Se o JDB for executado sem nenhum tratamento, existirão várias omissões de li
 	<li>Tratamento de declarações de variáveis não inicializadas</li>
 </ul>
 
-* : Nesse caso, ao invés de adicionar uma instrução, é feita a substituição de todas as instruções 'print' por `Boolean.parseBoolean("True")`, visto que print's interferem no funcionamento do JDB.
+\* : Nesse caso, ao invés de adicionar uma instrução, é feita a substituição de todas as instruções 'print' por `Boolean.parseBoolean("True")`, visto que print's interferem no funcionamento do JDB.
 
 
 #### Exemplo - [ControlFlowTest](https://github.com/williamniemiec/ExecutionFlow/blob/master/examples/examples/controlFlow/ControlFlowTest.java)
@@ -156,4 +156,4 @@ Veja mais exemplos de arquivos que passaram por esse processamento [aqui](https:
 
 
 ## <a name='compilation'></a> Compilação
-A compilação dos arquivos é feita utilizando o [AJC](https://www.eclipse.org/aspectj/doc/next/devguide/ajc-ref.html) através da classe [FileCompiler](https://github.com/williamniemiec/ExecutionFlow/blob/master/test/executionFlow/io/FileCompiler.java). É usado esse compilador pois ele é compatível com a compilação de aspectos.
+A compilação dos arquivos é feita utilizando o [AJC](https://www.eclipse.org/aspectj/doc/next/devguide/ajc-ref.html) através da classe [FileCompiler](https://github.com/williamniemiec/ExecutionFlow/blob/master/src/executionFlow/io/FileCompiler.java). É usado esse compilador pois ele é compatível com a compilação de aspectos.
