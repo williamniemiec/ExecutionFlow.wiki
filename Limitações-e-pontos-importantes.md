@@ -11,9 +11,9 @@
 > [INFO] Test path has been successfully computed
 
 Caso contrário, o arquivo do código fonte pode ser comprometido. Caso isso ocorra, veja [aqui](https://github.com/williamniemiec/ExecutionFlow/wiki/Solu%C3%A7%C3%A3o-de-problemas#arquivo-fonte-comprometido) como recuperar o arquivo original.
-- Se a computação do test path for interrompida antes de seu fim, o arquivo da classe de teste ficará com código alterado (todos os locais que possuem `@Test` ficarão com `@Test @executionFlow.runtime._SkipMethod`). Ao executar o mesmo teste novamente, este não será executado, visto que essa anotação que foi adicionada desativa os coletores. Veja [aqui](https://github.com/williamniemiec/ExecutionFlow/wiki/Solu%C3%A7%C3%A3o-de-problemas#arquivo-fonte-do-m%C3%A9todo-de-teste-comprometido) como restaurar o arquivo original.
+- Se a computação do test path for interrompida antes de seu fim, o arquivo da classe de teste ficará com código alterado (todos os locais que possuem `@Test` ficarão com `@Test @executionFlow.runtime._SkipInvoked`). Ao executar o mesmo teste novamente, este não será executado, visto que essa anotação que foi adicionada desativa os coletores. Veja [aqui](https://github.com/williamniemiec/ExecutionFlow/wiki/Solu%C3%A7%C3%A3o-de-problemas#arquivo-fonte-do-m%C3%A9todo-de-teste-comprometido) como restaurar o arquivo original.
 - É obrigatório ter diretório 'src' na raiz do projeto
-- Chamadas de métodos realizadas na mesma linha são mais lentos de se computar test path (veja um exemplo [aqui](https://github.com/williamniemiec/ExecutionFlow/blob/master/examples/chainedCalls/ChainedMethods.java))
+- Chamadas de métodos realizadas na mesma linha são mais lentos de se computar test path (veja um exemplo [aqui](https://github.com/williamniemiec/ExecutionFlow/blob/master/examples/examples/chainedCalls/ChainedCalls.java))
 - Se houver algum erro de compilação no arquivo fonte o test path não será computado
 - Não computa test path de métodos nativos do java (como o método [size](https://docs.oracle.com/javase/8/docs/api/java/util/List.html#size--) do pacote [Lists](https://docs.oracle.com/javase/8/docs/api/java/util/List.html) ou o método [split](https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html#split(java.lang.String)) pertencente a classe [String](https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html))
 - Durante a execução do método de teste, o arquivo contendo a classe de teste sofrerá alterações. No final da execução, será restaurado o arquivo original. Se isso não acontecer, veja [aqui](https://github.com/williamniemiec/ExecutionFlow/wiki/Solu%C3%A7%C3%A3o-de-problemas#arquivo-fonte-do-m%C3%A9todo-de-teste-comprometido) como restaurar o arquivo original.
@@ -22,7 +22,7 @@ Caso contrário, o arquivo do código fonte pode ser comprometido. Caso isso oco
 - Se for exibida essa mensagem durante a execução da aplicação, apenas clique em  `continue`  (informa que o código foi alterado durante a execução)
 ![eclipse_msg](https://github.com/williamniemiec/ExecutionFlow/raw/master/docs/img/others/eclipse_msg.png?raw=true)
 - Não modifique o arquivo fonte durante a execução da aplicação, pois oide interferir no processamento dos arquivos
-- Se um método de teste testar um método mais de uma vez, a ordem do test path dos métodos será aleatória
+- Se um método de teste testar um método mais de uma vez, a ordem do test path dos métodos será aleatória. 
 
 #### Exemplo
 <code>
@@ -44,23 +44,11 @@ Caso contrário, o arquivo do código fonte pode ser comprometido. Caso isso oco
 
 Nesse exemplo, a ordem dos test paths não será necessariamente relativos a ordem de invocação (`tc.threePaths(1)`, `tc.threePaths(21)` e `tc.threePaths(3)`). Essa ordem será aleatória.
 
-- Se um método tiver mais de um test path (ou seja, se em um mesmo teste) para um métodA ordem em que aparecem o test path de métodos  é aleatória dentro de um método de teste 
-
-#### Exemplo
-![inlineWhile](https://github.com/williamniemiec/ExecutionFlow/blob/master/media/examples/controlFlow/inlineWhile.png?raw=true)
-
-|Entrada| Linhas executadas de fato | Test path gerado |
-|-------|------------------|------------------|
-|	0	|	[156, 158]			|	[156, 158]	|
-|	1	|	[156, 156, 158]			|	[156, 158]	|
-|	2	|	[156, 156, 156, 158]		|	[156, 158]	|
-|	3	|	[156, 156, 156, 156, 158]	|	[156, 158]	|
-
 ## Limitações
 - Metodo a ser testado deve estar externo ao arquivo do metodo de teste
 Se for testado um método que está declarado dentro do arquivo da classe de teste que o chama, a aplicação não computará o test path. 
 
-### Exemplo - veja [aqui](https://github.com/williamniemiec/ExecutionFlow/blob/master/examples/againstRequirements/AgainstRequirements.java) o código completo
+### Exemplo - veja [aqui](https://github.com/williamniemiec/ExecutionFlow/blob/master/examples/examples/againstRequirements/AgainstRequirements.java) o código completo
 
 <code>
 
@@ -107,11 +95,22 @@ Se for testado um método que está declarado dentro do arquivo da classe de tes
 
 - Como consequência da restrição anterior, não é computado test path de classes anônimas ou de métodos pertencentes a uma classe anônima
 
-- O projeto precisa, obrigatoriamente, conter um diretório com o nome 'src' na raiz do projeto. Isso ocorre porque esse diretório é a referência que a aplicação usa para saber qual é o diretório raiz do projeto (não importa se essa pasta está vazia, ela apenas deve existir no diretório raiz do projeto)
+- O projeto precisa, obrigatoriamente, conter um diretório com o nome `src` na raiz do projeto. Isso ocorre porque esse diretório é a referência que a aplicação usa para saber qual é o diretório raiz do projeto (não importa se essa pasta está vazia, ela apenas deve existir no diretório raiz do projeto)
 
 - Em testes que esperam uma exception, não é gerado test path de métodos ou construtores invocados abaixo do local onde essa exception ocorreu.
-![](IMG)
+
+![exception_no_tp](https://github.com/williamniemiec/ExecutionFlow/raw/master/docs/img/examples/exception_no_tp.png?raw=true)
 
 - É necessário que o arquivo fonte do método / construtor que será gerado o test path esteja disponível, isto é, não basta ter apenas o arquivo compilado para gerar o test path. Por exemplo, se tiver um método pertencente a uma biblioteca baixada e só estiver disponível o arquivo compilado desse método, não será gerado o test path dele.
 
 - Se uma mesma linha for executada várias vezes seguidas ela só aparecerá uma vez
+
+#### Exemplo
+![inlineWhile](https://github.com/williamniemiec/ExecutionFlow/blob/master/docs/img/examples/controlFlow/inlineWhile.png?raw=true)
+
+|Entrada| Linhas executadas de fato | Test path gerado |
+|-------|------------------|------------------|
+|	0	|	[156, 158]			|	[156, 158]	|
+|	1	|	[156, 156, 158]			|	[156, 158]	|
+|	2	|	[156, 156, 156, 158]		|	[156, 158]	|
+|	3	|	[156, 156, 156, 156, 158]	|	[156, 158]	|
