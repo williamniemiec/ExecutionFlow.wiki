@@ -25,7 +25,7 @@
 |	ExecutionFlow				|	`Abstract class`	|	Gera dados* para invocados coletados	|
 |	MethodExecutionFlow			|	`Class`			|	Gera dados* para invocados coletados 	|
 
-* : Os dados gerados são:
+\* : Os dados gerados são:
 
 <ul>
 	<li>Test path</li>
@@ -36,7 +36,7 @@
 <hr />
 
 ### /tests
-Contém testes que verificam se o test path gerado pela aplicação para os códigos presentes no diretório [examples](LINK) estão corretos.
+Contém testes que verificam se o test path gerado pela aplicação para os códigos presentes no diretório [examples](https://github.com/williamniemiec/ExecutionFlow/tree/master/examples) estão corretos.
 
 ### /tests/executionFlow
 |        Nome        |Tipo|Descrição|
@@ -64,6 +64,8 @@ Contém testes que verificam se o test path gerado pela aplicação para os cód
 | complexTests			|`Diretório`	|	Exemplos de códigos mais sofisticados, como o uso de construtores em um loop, além de conter códigos que não funcionavam nas versões anteriores da aplicação	|
 | controlFlow 			|`Diretório`	|	Exemplos relacionados ao fluxo de controle (if, if-else, try-catch,...)	|
 | junit5 			|`Diretório`	|	Exemplos de testes JUnit 5	|
+|methodCalledByTestedInvokeds|`Diretório`	| Exemplos de teste em que o método / construtor testado chama outros métodos |
+|others|`Diretório`	| Contém testes de diversos tipos |
 | overloadedMethod		|`Diretório`	|	Exemplos de códigos que utilizam chamadas para métodos sobrecarregados	|
 | override 			|`Diretório`	|	Exemplos contendo sobrescrita	|
 | polymorphism 			|`Diretório`	|	Exemplos de códigos que usam polimorfismo	|
