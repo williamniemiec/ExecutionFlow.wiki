@@ -51,16 +51,21 @@ A fim de ser compatível com chamadas encadeadas na mesma linha, os 'pacotes' / 
 
 ### Etapa 3
 Após coletar todos os construtores e métodos invocados pelo método de teste, é enviado para MethodExecutionFlow os métodos coletados. Por outro lado, os construtores coletados são enviados para a classe ConstructorExecutionFlow. Ambas tem um comportamento semelhante. Para cada coleta é feito o seguinte:
+
 <ul>
 	<li>Se o arquivo do método de teste não foi processado:
-		1) Backup do arquivo fonte e compilado;
-		2) [Processamento](https://github.com/williamniemiec/ExecutionFlow/wiki/Processamentos) do arquivo de teste;
-		3) [Compilação](https://github.com/williamniemiec/ExecutionFlow/wiki/Processamentos#-compila%C3%A7%C3%A3o) do arquivo.
+		<ol type="1">
+			<li>Backup do arquivo fonte e compilado;</li>
+			<li><a href="https://github.com/williamniemiec/ExecutionFlow/wiki/Processamentos">Processamento</a> do arquivo de teste;</li>
+			<li><a href="https://github.com/williamniemiec/ExecutionFlow/wiki/Processamentos#-compila%C3%A7%C3%A3o">Compilação</a> do arquivo.</li>
+		</ol>
 	</li>
 	<li>Se o arquivo do método / construtor não foi processado:
-		1) Backup do arquivo fonte e compilado;
-		2) [Processamento](https://github.com/williamniemiec/ExecutionFlow/wiki/Processamentos) do arquivo contendo o método / construtor;
-		3) [Compilação](https://github.com/williamniemiec/ExecutionFlow/wiki/Processamentos#-compila%C3%A7%C3%A3o) do arquivo.
+		<ol>
+			<li>Backup do arquivo fonte e compilado;</li>
+			<li><a href="https://github.com/williamniemiec/ExecutionFlow/wiki/Processamentos">Processamento</a> do arquivo contendo o método / construtor;</li>
+			<li><a href="https://github.com/williamniemiec/ExecutionFlow/wiki/Processamentos#-compila%C3%A7%C3%A3o">Compilação</a> do arquivo.</li>
+		</ol>
 	</li>
 	<li>Execução do arquivo processado através da classe [JDB](https://github.com/williamniemiec/ExecutionFlow/blob/master/src/executionFlow/util/JDB.java) - Java Debugger</li>
 </ul>
