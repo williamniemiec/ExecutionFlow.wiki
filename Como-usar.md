@@ -18,7 +18,7 @@
 #### 5) Clique com o botão direito no projeto, selecione `Build Path` e selecione `Configure Build Path...`
 ![step5](https://github.com/williamniemiec/ExecutionFlow/blob/master/docs/img/howToUse/step5.png?raw=true)
 
-#### 6) Clique em `Add External JARs...` e selecione o arquivo [`aspectjtools.jar`](). Após isso, clique em `Apply and Close`
+#### 6) Clique em `Add External JARs...` e selecione o arquivo [`aspectjtools.jar`](https://github.com/williamniemiec/ExecutionFlow/blob/v2.x/lib/aspectjtools.jar). Após isso, clique em `Apply and Close`
 ![step6](https://github.com/williamniemiec/ExecutionFlow/blob/master/docs/img/howToUse/step6.png?raw=true)
 
 #### 7) Após isso, ao executar qualquer método de teste (que cumpra as restrições da aplicação) será gerado os test paths
