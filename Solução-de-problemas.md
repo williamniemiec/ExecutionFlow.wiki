@@ -46,7 +46,7 @@ Caso exiba essa mensagem será necessário restaurar manualmente os arquivos da 
 
 ## "java.lang.NoClassDefFoundError: org/aspectj/bridge/IMessageHolder"
 
-![imessageholder-noclassdeffounderror](https://github.com/williamniemiec/ExecutionFlow/blob/master/docs/img/problemsSoluction/imessageholder-noclassdeffounderror.png?raw=true)
+![imessageholder-noclassdeffounderror](https://github.com/williamniemiec/ExecutionFlow/blob/v2.x/docs/img/problemsSoluction/imessageholder-noclassdeffounderror.png?raw=true)
 
 Caso esse erro ocorra é porque o arquivo [aspectjtools.jar](https://github.com/williamniemiec/ExecutionFlow/blob/master/lib/aspectjtools.jar) não está no build path do seu projeto. Para adicionar:
 
