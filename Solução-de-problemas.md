@@ -44,6 +44,21 @@ Caso você tenha interrompido a execução da aplicação antes da geração dos
 ## <a name="could-not-recover-all-backup-files"></a> It is not possible to recover all backup files
 Caso exiba essa mensagem será necessário restaurar manualmente os arquivos da aplicação. Para isso, localize todos os arquivos com o sufixo `.original` em seu projeto e substitua os arquivos backup pelos arquivos originais, procedendo da mesma maneira que as seções [Arquivo fonte comprometido](#restoring-src-invoked) e [Arquivo fonte do método de teste comprometido](#restoring-src-test-method)
 
+## "java.lang.NoClassDefFoundError: org/aspectj/bridge/IMessageHolder"
+
+![imessageholder-noclassdeffounderror](https://github.com/williamniemiec/ExecutionFlow/blob/master/docs/img/problemsSoluction/imessageholder-noclassdeffounderror.png?raw=true)
+
+Caso esse erro ocorra é porque o arquivo [aspectjtools.jar](https://github.com/williamniemiec/ExecutionFlow/blob/master/lib/aspectjtools.jar) não está no build path do seu projeto. Para adicionar:
+
+1) Clique com o botão direito no projeto, selecione `Build Path` e selecione `Configure Build Path...`
+
+![step1](https://github.com/williamniemiec/ExecutionFlow/blob/master/docs/img/howToUse/step5.png?raw=true)
+
+2) Clique em `Add External JARs...` e selecione o arquivo [`aspectjtools.jar`](https://github.com/williamniemiec/ExecutionFlow/blob/master/lib/aspectjtools.jar). Após isso, clique em `Apply and Close`
+
+![step2](https://github.com/williamniemiec/ExecutionFlow/blob/master/docs/img/howToUse/step6.png?raw=true)
+
+
 ## Finalização JDK
 Se você parar a execução da aplicação antes dela terminar pode ocorrer de o processo da aplicação continuar executando, o que pode deixar seu computador lento. Para encerrar definitivamente a aplicação, abra o gerenciador de tarefas e finalize o processo chamado `OpenJDK Platform binary`
 ![finalize-jdk](https://github.com/williamniemiec/ExecutionFlow/blob/master/docs/img/problemsSoluction/jdk_end.png?raw=true)
