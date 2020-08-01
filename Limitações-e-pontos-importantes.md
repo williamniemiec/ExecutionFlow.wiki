@@ -1,6 +1,7 @@
 # Limitações e pontos importantes
 ## Avisos importantes
-- Não compatível com Gradle (será nas próximas versões)
+- Métodos de teste tem que ser `public` (não funciona com outros modificadores de acesso, como `protected` ou `default` - apesar de no JUnit 5 funcionar, na aplicação não funciona, visto que ela funciona usando a API do JUnit 4)
+- Não compatível com Gradle
 - Na primeira execução a execução pode demorar bastante tempo, principalmente quando aparecer a mensagem:
 
 > Fetching dependencies...
