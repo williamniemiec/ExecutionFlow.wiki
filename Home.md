@@ -16,8 +16,8 @@ Veja todas as limitações e pontos importantes [aqui](https://github.com/willia
 ## Requisitos
 - [Eclipse 2019-06](https://www.eclipse.org/downloads/packages/release/2019-06)
 - [AJDT dev builds for Eclipse 4.8](http://download.eclipse.org/tools/ajdt/48/dev/update)
-- [Java 12](https://www.oracle.com/java/technologies/javase/jdk12-archive-downloads.html) ou superior
-- JUnit 4 (não compatível com JUnit 5)
+- [Java 12 - JDK](https://www.oracle.com/java/technologies/javase/jdk12-archive-downloads.html) ou superior
+- JUnit 4 ou JUnit 5
 - Sistema operacional: Windows
 
 ## Tempo de execução
