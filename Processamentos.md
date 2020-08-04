@@ -21,14 +21,33 @@ Com o método de teste resultante do pré-processamento, é realizado um novo pr
 Veja exemplos de arquivos que passaram por esse processamento [aqui](https://github.com/williamniemiec/ExecutionFlow/tree/master/test/executionFlow/io/processor/files/TestMethodFileProcessorTest).
 
 ## <a name="proc-method-constructor"></a> Processamento do método / construtor
+O processamento do arquivo do método / construtor é feito em 2 etapas:
+
+* Etapa 1 - processamento para quebrar linhas contendo cláusula + corpo na mesma linha
+* Etapa 2 - processamento para evitar omissão de linhas ao computar o test path
+
+### <a name="proc-method-constructor-1"></a> Etapa 1 - processamento para quebrar linhas contendo cláusula + corpo na mesma linha
+
+Nessa etapa é quebrado todas as linhas que contenham uma cláusula (if, else, try, catch...) e seu corpo (conteúdo da cláusula) na mesma linha. Por exemplo, considere o código abaixo.
+
+![if-else-same-line](https://github.com/williamniemiec/ExecutionFlow/blob/master/docs/img/processing/if-else-same-line.png?raw=true)
+
+Após o processamento, o código ficará assim:
+
+![if-else-same-line_processed](https://github.com/williamniemiec/ExecutionFlow/blob/master/docs/img/processing/if-else-same-line_processed.png)
+
+Isso é feito para obter maior precisão no test path, pois sem ele não teria como saber exatamente o que foi executado.
+
+### <a name="proc-method-constructor-2"></a> Etapa 2 - processamento para evitar omissão de linhas ao computar o test path
+
 Se o JDB for executado sem nenhum tratamento, existirão várias omissões de linhas executadas. Isso ocorre porque o JDB executa o código compilado do arquivo fonte, e o compilador realiza diversas otimizações na hora de compilar. O problema é que essas otimizações eliminam certas partes do código que são uteis para o JDB ([veja mais](https://github.com/williamniemiec/ExecutionFlow/wiki/Como-%C3%A9-computado-o-test-path#jdb)). A fim de burlar esse problema, é adicionada instruções nessas partes do código, pois dessa forma essas novas instruções ficarão no lugar daquelas que foram eliminadas, evitando a omissão destas linhas. No processamento são feitos os seguintes tratamentos:
 <ul>
-	<li>Tratamento de instruções 'print'*</li>
+	<li>Tratamento de instruções 'print'</li>
 	<li>Tratamento de declarações de métodos e construtores: </li>
 	<li>Tratamento de clausulas `if-else` e `else`</li>
 	<li>Tratamento de clausulas `try`, `catch` e `finally`</li>
 	<li>Tratamento de comandos `continue` e `break`</li>
-	<li>Tratamento de clausulas do-while</li>
+	<li>Tratamento de clausulas `do-while`</li>
 	<li>Tratamento da cláusula `switch`</li>
 	<li>Tratamento de declarações de variáveis não inicializadas</li>
 </ul>
