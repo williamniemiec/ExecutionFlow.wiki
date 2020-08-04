@@ -44,7 +44,7 @@ O mesmo é feito com construtores utilizados no método de teste. Ignorando os c
 </ul>
 
 
-* : Funcionalidade que não tem utilidade atualmente mas pode ser util no futuro
+\* : Funcionalidade que não tem utilidade atualmente mas pode ser util no futuro
 
 Essas informações são 'empacotadas' para posterior uso. Esse 'empacotamento' é feita através do [CollectorInfo](https://github.com/williamniemiec/ExecutionFlow/blob/master/src/executionFlow/info/CollectorInfo.java), o qual é capaz de armazenar informações de método, de construtor e do método de teste que os invoca. Apesar de ter a capacidade de armazenar informações sobre método, construtor e método de teste, a aplicação usa apenas um dos dois primeiros junto com o método de teste que o invoca. Ou seja, se existe um método M que pertence ao construtor C e que é invocado pelo método de teste T, será criado dois 'pacotes' / CollectorInfo: um contendo M e T e o outro contendo C e T.
 A fim de ser compatível com chamadas encadeadas na mesma linha, os 'pacotes' / instâncias de CollectorInfo são armazenadas em um Map contendo como chave a linha em que o método / construtor foi invocado e como conteúdo uma lista de CollectorInfo, pois em uma mesma linha podem ser invocados vários métodos / construtores.
@@ -67,12 +67,12 @@ Após coletar todos os construtores e métodos invocados pelo método de teste, 
 			<li><a href="https://github.com/williamniemiec/ExecutionFlow/wiki/Processamentos#-compila%C3%A7%C3%A3o">Compilação</a> do arquivo.</li>
 		</ol>
 	</li>
-	<li>Execução do arquivo processado através da classe [JDB](https://github.com/williamniemiec/ExecutionFlow/blob/master/src/executionFlow/util/JDB.java) - Java Debugger</li>
+	<li>Execução do arquivo processado através da classe <a href="https://github.com/williamniemiec/ExecutionFlow/blob/master/src/executionFlow/Analyzer.java">Analyzer</a> que funciona usando a classe <a href="https://github.com/williamniemiec/ExecutionFlow/blob/master/src/executionFlow/util/JDB.java">JDB</a></li>
 </ul>
 
 
 #### JDB
-Durante a execução do JDB é feito principalmente duas coisas: computação do test path e registro dos métodos invocados pelo método / construtor testado. Em resumo, o que o JDB faz é:
+Durante a execução do JDB pelo Analyzer é feito principalmente duas coisas: computação do test path e registro dos métodos invocados pelo método / construtor testado. Em resumo, o que o JDB faz é:
 
 1) Coloca um breakpoint na chamada para esse método (no método de teste)
 2) Executa JDB no método de teste que invoca o método / construtor
