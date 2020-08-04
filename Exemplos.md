@@ -15,6 +15,7 @@ Alguns exemplos de geração de test paths.  Você pode conferir mais exemplos [
 
 ![if-else-same-line_processed](https://github.com/williamniemiec/ExecutionFlow/blob/master/docs/img/processing/if-else-same-line_processed.png?raw=true)
 
+<hr />
 
 ### If-else
 ![if-else](https://github.com/williamniemiec/ExecutionFlow/blob/master/docs/img/examples/controlFlow/if-else.png?raw=true)
