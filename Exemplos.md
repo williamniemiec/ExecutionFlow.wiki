@@ -3,9 +3,20 @@ Alguns exemplos de geração de test paths.  Você pode conferir mais exemplos [
 
 <hr />
 
-### If-else
-Considere o código abaixo:
+### Inline if-else
+![if-else-same-line](https://github.com/williamniemiec/ExecutionFlow/blob/master/docs/img/processing/if-else-same-line.png?raw=true)
 
+|Entrada| Test path gerado |
+|-------|------------------|
+|	-1	|	[213, 215,216, 218]	|
+|	1	|	[213, 214, 218]	|
+
+<b>OBS:</b> Lembre que é feito um processamento no arquivo contendo o método / construtor testado ([ver mais detalhes](https://github.com/williamniemiec/ExecutionFlow/wiki/Processamentos#proc-method-constructor-2)). Ou seja, no fim será computado o test path do arquivo processado. Veja abaixo como fica esse arquivo.
+
+![if-else-same-line_processed](https://github.com/williamniemiec/ExecutionFlow/blob/master/docs/img/processing/if-else-same-line_processed.png?raw=true)
+
+
+### If-else
 ![if-else](https://github.com/williamniemiec/ExecutionFlow/blob/master/docs/img/examples/controlFlow/if-else.png?raw=true)
 
 |Entrada| Test path gerado |
@@ -18,8 +29,6 @@ Considere o código abaixo:
 <hr />
 
 ### Switch
-Considere o código abaixo:
-
 ![switch](https://github.com/williamniemiec/ExecutionFlow/blob/master/docs/img/examples/controlFlow/switch.png?raw=true)
 
 
