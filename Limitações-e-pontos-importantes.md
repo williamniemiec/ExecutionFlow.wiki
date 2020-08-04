@@ -1,7 +1,5 @@
 # Limitações e pontos importantes
 ## Avisos importantes
-- Métodos de teste tem que ser `public` (não funciona com outros modificadores de acesso, como `protected` ou `default` - apesar de no JUnit 5 funcionar, na aplicação não funciona, visto que ela funciona usando a API do JUnit 4)
-- Não compatível com Gradle
 - Na primeira execução a execução pode demorar bastante tempo, principalmente quando aparecer a mensagem:
 
 > Fetching dependencies...
@@ -13,7 +11,6 @@
 
 Caso contrário, o arquivo do código fonte pode ser comprometido. Caso isso ocorra, veja [aqui](https://github.com/williamniemiec/ExecutionFlow/wiki/Solu%C3%A7%C3%A3o-de-problemas#arquivo-fonte-comprometido) como recuperar o arquivo original.
 - Se a computação do test path for interrompida antes de seu fim, o arquivo da classe de teste ficará com código alterado (todos os locais que possuem `@Test` ficarão com `@Test @executionFlow.runtime._SkipInvoked`). Ao executar o mesmo teste novamente, este não será executado, visto que essa anotação que foi adicionada desativa os coletores. Veja [aqui](https://github.com/williamniemiec/ExecutionFlow/wiki/Solu%C3%A7%C3%A3o-de-problemas#arquivo-fonte-do-m%C3%A9todo-de-teste-comprometido) como restaurar o arquivo original.
-- É obrigatório ter diretório 'src' na raiz do projeto
 - Chamadas de métodos realizadas na mesma linha são mais lentos de se computar test path (veja um exemplo [aqui](https://github.com/williamniemiec/ExecutionFlow/blob/master/examples/examples/chainedCalls/ChainedCalls.java))
 - Se houver algum erro de compilação no arquivo fonte o test path não será computado
 - Não computa test path de métodos nativos do java (como o método [size](https://docs.oracle.com/javase/8/docs/api/java/util/List.html#size--) do pacote [Lists](https://docs.oracle.com/javase/8/docs/api/java/util/List.html) ou o método [split](https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html#split(java.lang.String)) pertencente a classe [String](https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html))
@@ -21,9 +18,10 @@ Caso contrário, o arquivo do código fonte pode ser comprometido. Caso isso oco
 - Mantenha a janela do eclipse ativa durante a computação do test path; caso contrário, a computação pode levar mais tempo do que o previsto
 - Será computado test path apenas dos métodos e construtores chamados no método de teste
 - Se for exibida essa mensagem durante a execução da aplicação, apenas clique em  `continue`  (informa que o código foi alterado durante a execução)
+
 ![eclipse_msg](https://github.com/williamniemiec/ExecutionFlow/raw/master/docs/img/others/eclipse_msg.PNG?raw=true)
 
-- Não modifique o arquivo fonte durante a execução da aplicação, pois oide interferir no processamento dos arquivos
+- Não modifique o arquivo fonte durante a execução da aplicação, pois pode interferir no processamento dos arquivos
 - Se um método de teste testar um método mais de uma vez, a ordem do test path dos métodos será aleatória. 
 
 #### Exemplo
@@ -44,9 +42,13 @@ Caso contrário, o arquivo do código fonte pode ser comprometido. Caso isso oco
 	}
 </code>
 
-Nesse exemplo, a ordem dos test paths não será necessariamente relativos a ordem de invocação (`tc.threePaths(1)`, `tc.threePaths(21)` e `tc.threePaths(3)`). Essa ordem será aleatória.
+Nesse exemplo, a ordem dos test paths não será necessariamente relativos a ordem de invocação (`tc.threePaths(1)`, `tc.threePaths(2)` e `tc.threePaths(3)`). Essa ordem será aleatória.
 
 ## Limitações
+- Métodos de teste tem que ser `public` (não funciona com outros modificadores de acesso, como `protected` ou `default` - apesar de no JUnit 5 funcionar, na aplicação não funciona, visto que ela funciona usando a API do JUnit 4)
+
+- Não compatível com Gradle
+
 - Metodo a ser testado deve estar externo ao arquivo do metodo de teste
 Se for testado um método que está declarado dentro do arquivo da classe de teste que o chama, a aplicação não computará o test path. 
 
