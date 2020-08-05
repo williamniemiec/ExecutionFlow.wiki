@@ -41,16 +41,15 @@ Isso é feito para obter maior precisão no test path, pois sem ele não teria c
 ### <a name="proc-method-constructor-2"></a> Etapa 2 - processamento para evitar omissão de linhas ao computar o test path
 
 Se o JDB for executado sem nenhum tratamento, existirão várias omissões de linhas executadas. Isso ocorre porque o JDB executa o código compilado do arquivo fonte, e o compilador realiza diversas otimizações na hora de compilar. O problema é que essas otimizações eliminam certas partes do código que são uteis para o JDB ([veja mais](https://github.com/williamniemiec/ExecutionFlow/wiki/Como-%C3%A9-computado-o-test-path#jdb)). A fim de burlar esse problema, é adicionada instruções nessas partes do código, pois dessa forma essas novas instruções ficarão no lugar daquelas que foram eliminadas, evitando a omissão destas linhas. No processamento são feitos os seguintes tratamentos:
-<ul>
-	<li>Tratamento de instruções 'print'\*</li>
-	<li>Tratamento de declarações de métodos e construtores: </li>
-	<li>Tratamento de clausulas `if-else` e `else`</li>
-	<li>Tratamento de clausulas `try`, `catch` e `finally`</li>
-	<li>Tratamento de comandos `continue` e `break`</li>
-	<li>Tratamento de clausulas `do-while`</li>
-	<li>Tratamento da cláusula `switch`</li>
-	<li>Tratamento de declarações de variáveis não inicializadas</li>
-</ul>
+
+* Tratamento de instruções `print` \*
+* Tratamento de declarações de métodos e construtores: 
+* Tratamento de clausulas `if-else` e `else`
+* Tratamento de clausulas `try`, `catch` e `finally`
+* Tratamento de comandos `continue` e `break`
+* Tratamento de clausulas `do-while`
+* Tratamento da cláusula `switch`
+* Tratamento de declarações de variáveis não inicializadas
 
 \* : Nesse caso, ao invés de adicionar uma instrução, é feita a substituição de todas as instruções 'print' por `Boolean.parseBoolean("True")`, visto que print's interferem no funcionamento do JDB.
 
