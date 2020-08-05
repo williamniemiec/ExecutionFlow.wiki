@@ -45,6 +45,12 @@ Caso contrário, o arquivo do código fonte pode ser comprometido. Caso isso oco
 Nesse exemplo, a ordem dos test paths não será necessariamente relativos a ordem de invocação (`tc.threePaths(1)`, `tc.threePaths(2)` e `tc.threePaths(3)`). Essa ordem será aleatória.
 
 ## Limitações
+- Linhas que possuem cláusula + corpo na mesma linha não são quebradas em novas linhas se o corpo não possuir chaves.
+
+#### Exemplo (nesse caso o test path seria sempre `169` independentemente da entrada)
+![ef_if-else-same-line-without-curly-brackets](https://github.com/williamniemiec/ExecutionFlow/raw/master/docs/img/others/ef_if-else-same-line-without-curly-brackets.png?raw=true)
+
+
 - Métodos de teste tem que ser `public` (não funciona com outros modificadores de acesso, como `protected` ou `default` - apesar de no JUnit 5 funcionar, na aplicação não funciona, visto que ela funciona usando a API do JUnit 4)
 
 - Não compatível com Gradle
@@ -52,7 +58,7 @@ Nesse exemplo, a ordem dos test paths não será necessariamente relativos a ord
 - Metodo a ser testado deve estar externo ao arquivo do metodo de teste
 Se for testado um método que está declarado dentro do arquivo da classe de teste que o chama, a aplicação não computará o test path. 
 
-### Exemplo - veja [aqui](https://github.com/williamniemiec/ExecutionFlow/blob/master/examples/examples/againstRequirements/AgainstRequirements.java) o código completo
+#### Exemplo - veja [aqui](https://github.com/williamniemiec/ExecutionFlow/blob/master/examples/examples/againstRequirements/AgainstRequirements.java) o código completo
 
 <code>
 
@@ -86,7 +92,7 @@ Se for testado um método que está declarado dentro do arquivo da classe de tes
 	...
 </code>
 
-### Output
+##### Output
 
 <code>
 
