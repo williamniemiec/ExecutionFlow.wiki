@@ -7,7 +7,7 @@
 ## Avisos
 - Evite interromper a execução da aplicação antes dela chegar ao fim. Caso você interrompa e haja algum problema, verifique a seção [solução de problemas](https://github.com/williamniemiec/ExecutionFlow/wiki/Solu%C3%A7%C3%A3o-de-problemas) antes de abrir uma issue
 - Compatível com projetos que usam [Maven](https://maven.apache.org/) (ou nenhum)
-- Não modifique o arquivo fonte durante a execução da aplicação, pois oide interferir no processamento dos arquivos
+- Não modifique o arquivo fonte durante a execução da aplicação, pois pode interferir no processamento dos arquivos
 - Mantenha a janela do eclipse ativa durante a computação do test path; caso contrário, a computação pode levar mais tempo do que o previsto
 - É obrigatório ter diretório 'src' na raiz do projeto
 
