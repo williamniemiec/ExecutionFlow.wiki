@@ -1,5 +1,9 @@
 # Como funciona?
 
+![](https://github.com/williamniemiec/ExecutionFlow/blob/master/docs/img/others/visao-geral.png?raw=true)
+
+<hr />
+
 ### Etapa 1
 Ao executar um teste JUnit, o aspecto [TestMethodCollector](https://github.com/williamniemiec/ExecutionFlow/blob/master/src/executionFlow/runtime/collector/TestMethodCollector.aj) irá pegar informações a respeito do método de teste. Dentre elas:
 
