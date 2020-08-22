@@ -55,65 +55,15 @@ Nesse exemplo, a ordem dos test paths não será necessariamente relativos a ord
 
 - Não compatível com Gradle
 
-- Metodo a ser testado deve estar externo ao arquivo do metodo de teste
-Se for testado um método que está declarado dentro do arquivo da classe de teste que o chama, a aplicação não computará o test path. 
-
-#### Exemplo - veja [aqui](https://github.com/williamniemiec/ExecutionFlow/blob/master/examples/examples/againstRequirements/AgainstRequirements.java) o código completo
-
-<code>
-
-	...
-	/**
-	 * Test a method defined within the test class. An error will be generated.
-	 * Execution will continue if there are more test methods to be executed.
-	 */
-	@Test
-	public void methodInSameFileOfTestMethod() {
-		System.out.println("#####################################################################");
-		System.out.println("                       methodInSameFileOfTestMethod                  ");
-		System.out.println("#####################################################################");
-		
-		int a = 2, b = 3;
-		
-	    Assert.assertEquals(5, sum(a, b));
-	}
-
-	/**
-	 * Example method for {@link #methodInSameFileOfTestMethod()} method.
-	 * 
-	 * @param a A number
-	 * @param b Another number
-	 * @return a + b
-	 */
-	private int sum(int a, int b) 
-	{
-	    return a + b;
-	}
-	...
-</code>
-
-##### Output
-
-<code>
-
-	#####################################################################
-	                       methodInSameFileOfTestMethod                  
-	#####################################################################
-	[ERROR] The method to be tested cannot be within the test class
-	[ERROR] This test path will be skipped
-</code>
-
-- Como consequência da restrição anterior, não é computado test path de classes anônimas ou de métodos pertencentes a uma classe anônima
-
 - O projeto precisa, obrigatoriamente, conter um diretório com o nome `src` na raiz do projeto. Isso ocorre porque esse diretório é a referência que a aplicação usa para saber qual é o diretório raiz do projeto (não importa se essa pasta está vazia, ela apenas deve existir no diretório raiz do projeto)
 
 - Em testes que esperam uma exception, não é gerado test path de métodos ou construtores invocados abaixo do local onde essa exception ocorreu.
 
 ![exception_no_tp](https://github.com/williamniemiec/ExecutionFlow/raw/master/docs/img/examples/exception_no_tp.png?raw=true)
 
-- É necessário que o arquivo fonte do método / construtor que será gerado o test path esteja disponível, isto é, não basta ter apenas o arquivo compilado para gerar o test path. Por exemplo, se tiver um método pertencente a uma biblioteca baixada e só estiver disponível o arquivo compilado desse método, não será gerado o test path dele.
+- É necessário que o arquivo fonte do método / construtor que será gerado o test path esteja disponível, isto é, não basta ter apenas o arquivo compilado para gerar o test path. Por exemplo, se houver um método pertencente a uma biblioteca baixada e só estiver disponível o arquivo compilado desse método, não será gerado o test path dele.
 
-- Se uma mesma linha for executada várias vezes seguidas ela só aparecerá uma vez
+- Se uma mesma linha for executada várias vezes consecutivas ela só aparecerá uma vez
 
 #### Exemplo
 ![inlineWhile](https://github.com/williamniemiec/ExecutionFlow/blob/master/docs/img/examples/controlFlow/inlineWhile.png?raw=true)
