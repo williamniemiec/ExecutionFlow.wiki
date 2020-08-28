@@ -54,6 +54,8 @@ Nesse exemplo, a ordem dos test paths não será necessariamente relativos a ord
 - Métodos de teste tem que ser `public` (não funciona com outros modificadores de acesso, como `protected` ou `default` - apesar de no JUnit 5 funcionar, na aplicação não funciona, visto que ela funciona usando a API do JUnit 4)
 
 - Não compatível com Gradle
+- Linhas iguais executadas sequencialmente não são pegas no test path (por exemplo, se a linha 123 for executada 3x consecutivas, só é considerado 1x a linha 123 no test path)
+
 
 - O projeto precisa, obrigatoriamente, conter um diretório com o nome `src` na raiz do projeto. Isso ocorre porque esse diretório é a referência que a aplicação usa para saber qual é o diretório raiz do projeto (não importa se essa pasta está vazia, ela apenas deve existir no diretório raiz do projeto)
 
