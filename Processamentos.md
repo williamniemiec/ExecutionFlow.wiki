@@ -36,7 +36,31 @@ Após o processamento, o código ficará assim:
 
 ![if-else-same-line_processed](https://github.com/williamniemiec/ExecutionFlow/blob/master/docs/img/processing/if-else-same-line_processed.png)
 
-Isso é feito para obter maior precisão no test path, pois sem ele não teria como saber exatamente o que foi executado.
+Isso é feito para obter maior precisão no test path, pois sem ele não teria como saber exatamente o que foi executado. Além disso, sempre a chave fechada (`}`) ficará isolada em uma linha (com exceção da estrutura try-catch). Por exemplo, considere o código abaixo:
+
+<pre>
+if (num == 0) {
+	response = "Number zero";
+} else if (num == 1) {
+	response = "Number one";
+} else {
+	response = "Number "+num;
+}
+</pre>
+
+Após o processamento ele ficará assim:
+
+<pre>
+if (num == 0) {
+	response = "Number zero";
+} 
+else if (num == 1) {
+	response = "Number one";
+} 
+else {
+	response = "Number "+num;
+}
+</pre>
 
 ### <a name="proc-method-constructor-2"></a> Etapa 2 - processamento para evitar omissão de linhas ao computar o test path
 
@@ -58,7 +82,7 @@ Se o JDB for executado sem nenhum tratamento, existirão várias omissões de li
 Exemplo usando um teste apenas para simplificar, sendo que `exporter` é `consoleExporter`:
 
 ##### Método de teste
-<pre><code>	
+<pre>	
 ...
 @Test
 public void ifElseTest3() 
@@ -70,10 +94,10 @@ public void ifElseTest3()
 	assertEquals(expectedResult, result);
 }
 ...
-</code></pre>
+</pre>
 
 ##### Método a ser gerado test path - antes processamento
-<pre><code>	
+<pre>	
 public class TestClass_ControlFlow 
 {
 	public String ifElseMethod(int num)
@@ -95,10 +119,10 @@ public class TestClass_ControlFlow
 		return response;
 	}
 ...
-</code></pre>
+</pre>
 
 ##### Método a ser gerado test path - após processamento
-<pre><code>	
+<pre>	
 public class TestClass_ControlFlow 
 {
 	public String ifElseMethod(int num)
@@ -120,17 +144,17 @@ public class TestClass_ControlFlow
 		return response;
 	}
 ...
-</code></pre>
+</pre>
 
 ##### Saída
-<pre><code>	
+<pre>	
 ---------------------------------------------------------------------
                                 EXPORT                               
 ---------------------------------------------------------------------
 controlFlow.ControlFlowTest.ifElseTest3()
 controlFlow.TestClass_ControlFlow.ifElseMethod(int)
 [25, 29, 31, 33, 35, 36, 39]
-</code></pre>
+</pre>
 
 O nome da variável usada na instrução adicionada é gerado da seguinte forma:
 
@@ -141,8 +165,7 @@ Ou seja, é pego o tempo atual + número randômico entre 1 e 9999 (não incluin
 <b>OBS:</b> Os casos em que há comandos `continue` e `break` são tratados diferente, por questões de eficiência. O tratamento consiste em colocar esses métodos dentro de um if que sempre é true, sendo que a condição desse if é uma chamada para uma função que sempre retorna `true`. Considere o exemplo abaixo:
 
 #### Antes processamento
-<code>
-
+<pre>
 	...
 	int i = 0;
 	while (true) {
@@ -151,11 +174,10 @@ Ou seja, é pego o tempo atual + número randômico entre 1 e 9999 (não incluin
 			break;
 	}
 	...
-</code>
+</pre>
 
 #### Após processamento
-<code>
-
+<pre>
 	...
 	int i = 0;
 	while (true) {
@@ -164,7 +186,7 @@ Ou seja, é pego o tempo atual + número randômico entre 1 e 9999 (não incluin
 			if (Boolean.parseBoolean("True")) {break;}
 	}
 	...
-</code>
+</pre>
 
 <b>OBS:</b> Não é possível colocar um booleano direto no if (como 'if(true)'), pois o compilador irá otimizar e remover essa condição.
 
