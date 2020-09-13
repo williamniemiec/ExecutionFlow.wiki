@@ -8,7 +8,7 @@
 
 |        Nome        | Tipo |	Descrição	|
 |----------------|-------|--------------------------------------------------|
-|	Analyzer					|	`Class`			|	Computa test path de um invocado a partir usando depuração. Além disso, registra os métodos chamados pelo invocado	|
+|	Analyzer					|	`Class`			|	Computa test path de um invocado a partir usando depuração. Além disso, registra os métodos chamados pelo método ou construtor testado |
 |	ConstructorExecutionFlow	|	`Class`			|	Gera dados* para construtores coletados	|
 |	ExecutionFlow				|	`Abstract class`	|	Gera dados* para invocados coletados	|
 |	MethodExecutionFlow			|	`Class`			|	Gera dados* para invocados coletados 	|
@@ -66,10 +66,10 @@
 |	TestMethodFileProcessor	|		`Class`		|	Processa arquivos de teste adicionando [executionFlow.runtime.\_SkipInvoked](https://github.com/williamniemiec/ExecutionFlow/blob/master/src/executionFlow/runtime/_SkipInvoked.java) para desativar os coletores durante a execução do [Analyzer](https://github.com/williamniemiec/ExecutionFlow/blob/master/src/executionFlow/Analyzer.java). Além disso, remove chamadas para métodos print	|
 
 ### executionFlow.io.processor.parser
-|        Nome        | Tipo |
-|----------------|-------|
-|cleanup|`Diretório`| Contém as classes responsáveis pelo processamento semelhante à aplicação [TRGeneration](https://bitbucket.org/mwolfart/trgeneration/)
-|holeplug|`Diretório`| Contém a classe responsável pelo processamento que adiciona instruções em locais do código que deixam de existir no processo de compilação
+|        Nome        | Tipo |Descrição|
+|----------------|-------|-------|
+|cleanup|`Diretório`| Contém as classes responsáveis pelo processamento semelhante à aplicação [TRGeneration](https://bitbucket.org/mwolfart/trgeneration/). ([Ver mais detalhes](https://github.com/williamniemiec/ExecutionFlow/wiki/Processamentos#proc-method-constructor-1))
+|holeplug|`Diretório`| Contém a classe responsável pelo processamento que adiciona instruções em locais do código que deixam de existir no processo de compilação. ([Ver mais detalhes](https://github.com/williamniemiec/ExecutionFlow/wiki/Processamentos#proc-method-constructor-2))
 
 
 ### executionFlow.io.processor.factory
@@ -110,11 +110,14 @@
 ### executionFlow.util
 |        Nome        | Tipo |	Descrição	|
 |----------------|-------|--------------------------------------------------|
+|	balance  |		`Diretorio`		| Contém classes de gerenciamento de saldo  |	
+|	breaker |		`Diretorio`		| Contém classes de quebra de código  |	
+|	formatter |		`Diretorio`		| Contém formatadores de código  |	
 |	Checkpoint	|		`Class`		|	Um checkpoint é um marcador de método e classe, e é usado quando se deseja que um trecho de código, mesmo se executado por vários processos independentes, seja executado apenas uma vez	|
 |	ConsoleOutput	|		`Class`		|	Responsável por exibir informações no console	|
 |	CSV	|		`Class`		|	Responsável por ler e escrever em arquivos CSV	|
-|	CurlyBracketBalance	|		`Class`		|	Saldo de chaves, onde seu saldo é calculado da seguinte forma: saldo atual - quantidade de chaves abertas ('{') - quantidade de chaves fechadas ('}')	|
 |	DataUtils	|		`Class`		|	Contém métodos que realizam manipulações de dados 	|
+|	FileUtils	|		`Class`		|	Contém métodos que realizam manipulações de arquivos 	|
 |	JDB 		|		`Class`		|	API do JDB (Java debugger)	 |
 |	JUnit4Runner	|		`Class`		|	Responsável por executar testes JUnit 4	|
 |	Pair	|		`Class`		|	Representa pares de 2 elementos, sendo baseada no [std::pair](https://www.geeksforgeeks.org/pair-in-cpp-stl/), do C++.	|
