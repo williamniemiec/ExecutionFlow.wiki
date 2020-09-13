@@ -8,8 +8,8 @@ Alguns exemplos de geração de test paths.  Você pode conferir mais exemplos [
 
 |Entrada| Test path gerado |
 |-------|------------------|
-|	-1	|	[213, 216, 217, 220]	|
-|	1	|	[213, 214, 220]	|
+|	-1	|	[212, 215, 216, 218]	|
+|	1	|	[212, 213, 218]	|
 
 <b>OBS:</b> Lembre que é feito um processamento no arquivo contendo o método / construtor testado ([ver mais detalhes](https://github.com/williamniemiec/ExecutionFlow/wiki/Processamentos#proc-method-constructor-2)). Ou seja, no fim será computado o test path do arquivo processado. Veja abaixo como fica esse arquivo.
 
@@ -25,10 +25,10 @@ Alguns exemplos de geração de test paths.  Você pode conferir mais exemplos [
 
 |Entrada| Test path gerado |
 |-------|------------------|
-|	-1	|	[11, 12]	|
-|	0	|	[11, 15, 17, 18, 27]	|
-|	1	|	[11, 15, 17, 20, 21, 27]	|
-|	2	|	[11, 15, 17, 20, 23, 24, 27]	|
+|	-1	|	[10, 11]	|
+|	0	|	[10, 13, 14, 15, 23]	|
+|	1	|	[10, 13, 14, 17, 18, 23]	|
+|	2	|	[10, 13, 14, 17, 20, 21, 23]	|
 
 <hr />
 
@@ -36,11 +36,11 @@ Alguns exemplos de geração de test paths.  Você pode conferir mais exemplos [
 ![switch](https://github.com/williamniemiec/ExecutionFlow/blob/master/docs/img/examples/controlFlow/switch.png?raw=true)
 
 #### Após o processamento
-Sem alterações.
+![switch_processed](https://github.com/williamniemiec/ExecutionFlow/blob/master/docs/img/processing/switch_processed.png?raw=true)
 
 |Entrada| Test path gerado |
 |-------|------------------|
-|	'É'	|	[64, 66, 73, 74, 75, 76, 77, 96]	|
+|	'É'	|	[63, 64, 71, 72, 73, 74, 75, 93]	|
 
 <hr />
 
@@ -52,7 +52,7 @@ Sem alterações.
 
 |Entrada| Test path gerado |
 |-------|------------------|
-|		|	[30, 32, 33, 34, 35, 36, 37, 43]	|
+|		|	[29, 30, 31, 32, 33, 34, 35, 40]	|
 
 <hr />
 
@@ -64,7 +64,7 @@ Sem alterações.
 
 |Entrada| Test path gerado |
 |-------|------------------|
-|		|	[47, 49, 50, 51, 53, 54]	|
+|		|	[46, 47, 48, 49, 51, 52]	|
 
 <hr />
 
@@ -76,7 +76,7 @@ Sem alterações.
 
 |Entrada| Test path gerado |
 |-------|------------------|
-|	(1,3)	|	[101, 103, 106, 107, 108, 110, 106, 107, 108, 110, 106, 107, 108, 110, 112]	|
-|	(0,99)	|	[101, 102]	|
-|	(99,0)	|	[101, 103, 104]	|
-|	(2,5)	|	[101, 103, 106, 107, 108, 110, 106, 107, 108, 109, 106, 107, 108, 109, 106, 107, 108, 110, 106, 107, 108, 110, 112]	|
+|	(1,3)	|	[100, 101, 102, 103, 104, 106, 102, 103, 104, 106, 102, 103, 104, 106, 102, 103, 104, 106, 107]	|
+|	(0,99)	|	[100]	|
+|	(99,0)	|	[100, 101]	|
+|	(2,5)	|	[100, 101, 102, 103, 104, 106, 102, 103, 104, 106, 102, 103, 104, 106, 102, 103, 104, 106, 102, 103, 104, 106, 107]	|
