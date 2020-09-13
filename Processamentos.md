@@ -39,6 +39,8 @@ Nessa etapa é realizado o mesmo processamento feito na aplicação [TRGeneratio
 <li>Separação de cláusulas `case`</li>
 <li>Quebra de cláusulas compostas</li>
 
+#### Exemplo
+
 ![if-else-same-line](https://github.com/williamniemiec/ExecutionFlow/blob/master/docs/img/processing/if-else-same-line.png?raw=true)
 
 Após o processamento, o código ficará assim:
