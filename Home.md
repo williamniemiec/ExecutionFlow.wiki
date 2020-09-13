@@ -13,13 +13,6 @@
 
 Veja todas as limitações e pontos importantes [aqui](https://github.com/williamniemiec/ExecutionFlow/wiki/Limita%C3%A7%C3%B5es-e-pontos-importantes).
 
-## Requisitos
-- [Eclipse 2019-06](https://www.eclipse.org/downloads/packages/release/2019-06)
-- [AJDT dev builds for Eclipse 4.8](http://download.eclipse.org/tools/ajdt/48/dev/update)
-- [Java 12 - JDK](https://www.oracle.com/java/technologies/javase/jdk12-archive-downloads.html) ou superior
-- JUnit 4 ou JUnit 5
-- Sistema operacional: Windows
-
 ## Tempo de execução
 O tempo para ser computado o test path depende de três fatores:
 <ul>
