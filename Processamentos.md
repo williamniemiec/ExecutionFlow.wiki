@@ -45,9 +45,6 @@ Após o processamento, o código ficará assim:
 
 ![if-else-same-line_processed](https://github.com/williamniemiec/ExecutionFlow/blob/master/docs/img/processing/if-else-same-line_processed.png)
 
-Isso é feito para obter maior precisão no test path, pois sem ele não teria como saber exatamente o que foi executado. Além disso, sempre a chave fechada (`}`) ficará isolada em uma linha (com exceção da estrutura try-catch). Por exemplo, considere o código abaixo:
-
-
 <a name="proc-method-constructor-2"></a>
 ### Etapa 2 - processamento para evitar omissão de linhas ao computar o test path
 
