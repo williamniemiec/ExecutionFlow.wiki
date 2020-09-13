@@ -26,7 +26,6 @@
 |----------------|-------|--------------------------------------------------|
 |	DependencyExtractor	|		`Interface`		|	Extrai dependencias de projetos	|
 |	DependencyManager	|		`Class`		|	Responsável por reunir dependencias de projetos	|
-|	GradleDependencyExtractor	|		`Class`		|	Extrai dependencias de projetos Gradle	|
 |	MavenDependencyExtractor	|		`Class`		|	Extrai dependencias de projetos Maven	|
 
 ### executionFlow.exporter
@@ -65,6 +64,13 @@
 |	InvokedFileProcessor	|		`Class`		|	Processa arquivos java adicionando instruções em trechos do código que deixam de existir ao serem compilados. Além disso, substitui chamadas para métoros print por outro método que não interfere no funcionamento do código	|
 |	PreTestMethodFileProcessor	|		`Class`		|	Responsável pelo pré-processamento do método de teste. Lida com exceções nos assert's e converte testes JUnit 5 em JUnit 4	|
 |	TestMethodFileProcessor	|		`Class`		|	Processa arquivos de teste adicionando [executionFlow.runtime.\_SkipInvoked](https://github.com/williamniemiec/ExecutionFlow/blob/master/src/executionFlow/runtime/_SkipInvoked.java) para desativar os coletores durante a execução do [Analyzer](https://github.com/williamniemiec/ExecutionFlow/blob/master/src/executionFlow/Analyzer.java). Além disso, remove chamadas para métodos print	|
+
+### executionFlow.io.processor.parser
+|        Nome        | Tipo |
+|----------------|-------|
+|cleanup|`Diretório`| Contém as classes responsáveis pelo processamento semelhante à aplicação [TRGeneration](https://bitbucket.org/mwolfart/trgeneration/)
+|holeplug|`Diretório`| Contém a classe responsável pelo processamento que adiciona instruções em locais do código que deixam de existir no processo de compilação
+
 
 ### executionFlow.io.processor.factory
 |        Nome        | Tipo |	Descrição	|

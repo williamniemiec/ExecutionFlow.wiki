@@ -1,6 +1,7 @@
 # Processamento
 
-## <a name="pre-proc-test-method"></a> Pré-processamento do método de teste
+<a name="pre-proc-test-method"></a>
+##  Pré-processamento do método de teste
 Antes de realizar qualquer processamento é necessário processar o arquivo contendo o método de teste. Nesse processamento, será feito duas coisas:
 <ul>
 	<li>Adicionar cláusulas try-catch para cada assert, a fim de evitar que a execução do método pare caso algum assert falhe</li>
@@ -11,24 +12,32 @@ Veja exemplos de arquivos que passaram pelo pré-processamento [aqui](https://gi
 
 \* : Isso é feito pois a aplicação não é compatível de forma nativa com o JUnit 5. Isso porque houve problemas na utilização da [API do JUnit 5](https://junit.org/junit5/docs/current/user-guide/#running-tests-console-launcher) durante a execução da aplicação. Portanto, o que é feito é converter testes JUnit 5 em JUni4 para que a aplicação execute os testes JUnit 5 com a API do JUnit 4.
 
-## <a name="proc-test-method"></a> Processamento do método de teste
+<a name="proc-test-method"></a> 
+## Processamento do método de teste
 Com o método de teste resultante do pré-processamento, é realizado um novo processamento no método de teste, mas dessa será feito:
 
-* Adição da anotação [@executionFlow.runtime._SkipInvoked](https://github.com/williamniemiec/ExecutionFlow/blob/master/src/executionFlow/runtime/_SkipInvoked.java) para desabilitar os aspectos [ConstructorCollector](https://github.com/williamniemiec/ExecutionFlow/blob/master/src/executionFlow/runtime/collector/ConstructorCollector.aj), [MethodCollector](https://github.com/williamniemiec/ExecutionFlow/blob/master/src/executionFlow/runtime/collector/MethodCollector.aj) e [TestMethodCollector](https://github.com/williamniemiec/ExecutionFlow/blob/master/src/executionFlow/runtime/collector/TestMethodCollector.aj)</li>
-* Remoção de instruções 'print', pois estas causam interferencia no funcionamento do JDB</li>
+* Adição da anotação [@executionFlow.runtime._SkipInvoked](https://github.com/williamniemiec/ExecutionFlow/blob/master/src/executionFlow/runtime/_SkipInvoked.java) para desabilitar os aspectos [ConstructorCollector](https://github.com/williamniemiec/ExecutionFlow/blob/master/src/executionFlow/runtime/collector/ConstructorCollector.aj), [MethodCollector](https://github.com/williamniemiec/ExecutionFlow/blob/master/src/executionFlow/runtime/collector/MethodCollector.aj) e [TestMethodCollector](https://github.com/williamniemiec/ExecutionFlow/blob/master/src/executionFlow/runtime/collector/TestMethodCollector.aj)
+* Remoção de instruções 'print', pois estas causam interferencia no funcionamento do JDB
 
 
 Veja exemplos de arquivos que passaram por esse processamento [aqui](https://github.com/williamniemiec/ExecutionFlow/tree/master/test/executionFlow/io/processor/files/TestMethodFileProcessorTest).
 
-## <a name="proc-method-constructor"></a> Processamento do método / construtor
+<a name="proc-method-constructor"></a>
+## Processamento do método / construtor
 O processamento do arquivo do método / construtor é feito em 2 etapas:
 
-* Etapa 1 - processamento para quebrar linhas contendo cláusula + corpo na mesma linha
+* Etapa 1 - processamento para deixar a aplicação compatível com a aplicação [TRGeneration](https://bitbucket.org/mwolfart/trgeneration/)
 * Etapa 2 - processamento para evitar omissão de linhas ao computar o test path
 
-### <a name="proc-method-constructor-1"></a> Etapa 1 - processamento para quebrar linhas contendo cláusula + corpo na mesma linha
+<a name="proc-method-constructor-1"></a>
+### Etapa 1 - processamento para deixar a aplicação compatível com a aplicação TRGeneration
 
-Nessa etapa é quebrado todas as linhas que contenham uma cláusula (if, else, try, catch...) e seu corpo (conteúdo da cláusula) na mesma linha. Por exemplo, considere o código abaixo.
+Nessa etapa é realizado o mesmo processamento feito na aplicação [TRGeneration](https://bitbucket.org/mwolfart/trgeneration/). É feito os seguintes procedimentos:
+
+<li>Eliminação de comentários</li>
+<li>Quebra de blocos de código contidos entre chaves</li>
+<li>Separação de cláusulas `case`</li>
+<li>Quebra de cláusulas compostas</li>
 
 ![if-else-same-line](https://github.com/williamniemiec/ExecutionFlow/blob/master/docs/img/processing/if-else-same-line.png?raw=true)
 
@@ -38,31 +47,9 @@ Após o processamento, o código ficará assim:
 
 Isso é feito para obter maior precisão no test path, pois sem ele não teria como saber exatamente o que foi executado. Além disso, sempre a chave fechada (`}`) ficará isolada em uma linha (com exceção da estrutura try-catch). Por exemplo, considere o código abaixo:
 
-<pre>
-if (num == 0) {
-	response = "Number zero";
-} else if (num == 1) {
-	response = "Number one";
-} else {
-	response = "Number "+num;
-}
-</pre>
 
-Após o processamento ele ficará assim:
-
-<pre>
-if (num == 0) {
-	response = "Number zero";
-} 
-else if (num == 1) {
-	response = "Number one";
-} 
-else {
-	response = "Number "+num;
-}
-</pre>
-
-### <a name="proc-method-constructor-2"></a> Etapa 2 - processamento para evitar omissão de linhas ao computar o test path
+<a name="proc-method-constructor-2"></a>
+### Etapa 2 - processamento para evitar omissão de linhas ao computar o test path
 
 Se o JDB for executado sem nenhum tratamento, existirão várias omissões de linhas executadas. Isso ocorre porque o JDB executa o código compilado do arquivo fonte, e o compilador realiza diversas otimizações na hora de compilar. O problema é que essas otimizações eliminam certas partes do código que são uteis para o JDB ([veja mais](https://github.com/williamniemiec/ExecutionFlow/wiki/Como-%C3%A9-computado-o-test-path#jdb)). A fim de burlar esse problema, é adicionada instruções nessas partes do código, pois dessa forma essas novas instruções ficarão no lugar daquelas que foram eliminadas, evitando a omissão destas linhas. No processamento são feitos os seguintes tratamentos:
 
@@ -194,6 +181,6 @@ Veja mais exemplos de arquivos que passaram por esse processamento [aqui](https:
 
 <b>OBS:</b> Durante o processamento o arquivo processado sobrescreve o arquivo original. Para evitar a perda definitiva, antes do processamento é salvo um backup do arquivo. Após o término do processamento e da compilação, o arquivo original é restaurado. Caso a restauração não seja feita, veja [aqui](https://github.com/williamniemiec/ExecutionFlow/wiki/Solu%C3%A7%C3%A3o-de-problemas#restoring-src-invoked) como restaurar o arquivo original.
 
-
-## <a name='compilation'></a> Compilação
+<a name='compilation'></a> 
+## Compilação
 A compilação dos arquivos é feita utilizando o [AJC](https://www.eclipse.org/aspectj/doc/next/devguide/ajc-ref.html) através da classe [FileCompiler](https://github.com/williamniemiec/ExecutionFlow/blob/master/src/executionFlow/io/FileCompiler.java). É usado esse compilador pois ele é compatível com a compilação de aspectos.
