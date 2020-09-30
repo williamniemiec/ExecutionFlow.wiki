@@ -32,14 +32,13 @@ Para métodos sobrecarregados, o test path será computado da seguinte forma:
 ![overload_method](https://github.com/williamniemiec/ExecutionFlow/blob/master/docs/img/examples/overload/overload_method.png?raw=true)
 
 #### Output
-<code>
-
+<pre>
 	---------------------------------------------------------------------
 	                                EXPORT                               
 	---------------------------------------------------------------------
 	overloadedMethod.OverloadTest.testOverloadedConstructor()
 	overloadedMethod.Overload.overloadedMethod()
 	[40, 41, 42, 43]
-</code>
+</pre>
 
 <b>OBS:</b> Os códigos utilizados acima se encontram [aqui](https://github.com/williamniemiec/ExecutionFlow/tree/master/examples/examples/overloadedMethod).
