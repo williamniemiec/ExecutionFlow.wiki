@@ -1,4 +1,4 @@
-# Métodos sobrecarregados
+# 🔀 Métodos sobrecarregados
 
 Para métodos sobrecarregados, o test path será computado da seguinte forma:
 - Se o método sobrecarregado não chama outro método sobrecarregado desse método, o test path é computado normalmente
