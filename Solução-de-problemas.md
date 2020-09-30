@@ -1,4 +1,4 @@
-# Solução de problemas
+# 🔎 Solução de problemas
 
 ## Clean
 Se não for gerado o test path de um ou mais métodos, talvez seja necessário executar `clean` no projeto. Para isso, siga os passos abaixo:
@@ -57,8 +57,3 @@ Caso esse erro ocorra é porque o arquivo [aspectjtools.jar](https://github.com/
 2) Clique em `Add External JARs...` e selecione o arquivo [`aspectjtools.jar`](https://github.com/williamniemiec/ExecutionFlow/blob/master/lib/aspectjtools.jar). Após isso, clique em `Apply and Close`
 
 ![step2](https://github.com/williamniemiec/ExecutionFlow/blob/master/docs/img/howToUse/step6.png?raw=true)
-
-
-## Finalização JDK
-Se você parar a execução da aplicação antes dela terminar pode ocorrer de o processo da aplicação continuar executando, o que pode deixar seu computador lento. Para encerrar definitivamente a aplicação, abra o gerenciador de tarefas e finalize o processo chamado `OpenJDK Platform binary`
-![finalize-jdk](https://github.com/williamniemiec/ExecutionFlow/blob/master/docs/img/problemsSoluction/jdk_end.png?raw=true)
