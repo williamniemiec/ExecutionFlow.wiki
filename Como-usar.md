@@ -1,4 +1,4 @@
-## 💡 Passo a passo
+## ❓ Passo a passo
 
 #### 1) No eclipse, selecione seu projeto, clique com o botão direito, vá em `configure` e selecione a opção `Convert to AspectJ Project`
 
