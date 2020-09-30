@@ -88,6 +88,12 @@ Durante a execução do JDB é realizada a coleta dos métodos que são invocado
 	<li>Métodos invocados pelo método / construtor</li>
 </ul>
 
+<b>Observação:</b> Existe um tempo limite de 10 minutos para a computação do test path. Se passar desse tempo, o test path do método ou construtor é pulado.
+
+<div align="center">
+<img src="https://github.com/williamniemiec/ExecutionFlow/blob/master/docs/img/others/time-exceeded.PNG?raw=true"  />
+</div>
+
 ### Etapa 4
 Com as informações disponíveis, é feita a exportação destas. Se a versão da aplicação for `ConsoleExporter` o test path será exportado para o console; se for `FileExporter`, para arquivos. A estrutura da saída, nesse caso, pode ser verificada [aqui](https://github.com/williamniemiec/ExecutionFlow/wiki/Como-%C3%A9-a-sa%C3%ADda-do-programa). Isso é feito para cada coleta.
 
