@@ -1,4 +1,4 @@
-# Output
+# 🖨 Output
 
 ## Test path
 Por padrão há dois tipos de saída: no console ou em arquivo. No console será exibido nesta ordem:
