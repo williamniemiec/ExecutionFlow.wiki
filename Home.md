@@ -5,7 +5,7 @@
 <hr />
 
 ## ⚠ Avisos
-- Se for necessário interromper a execução da aplicação, use o botão `Stop` da janela `Execution Flow - Remote control` [Ver mais detalhes](https://github.com/williamniemiec/ExecutionFlow/wiki/Como-usar#stop). Caso você interrompa por outra forma (como pelo botão stop do eclipse) e os arquivos originais não sejam restaurados, verifique a [solução de problemas](https://github.com/williamniemiec/ExecutionFlow/wiki/Solu%C3%A7%C3%A3o-de-problemas) antes de abrir uma issue
+- Se for necessário interromper a execução da aplicação, use o botão `Stop` da janela `Execution Flow - Remote control` ([Ver mais detalhes](https://github.com/williamniemiec/ExecutionFlow/wiki/Como-usar#stop)). Caso você interrompa por outra forma (como pelo botão stop do eclipse) e os arquivos originais não sejam restaurados, verifique a [solução de problemas](https://github.com/williamniemiec/ExecutionFlow/wiki/Solu%C3%A7%C3%A3o-de-problemas) antes de abrir uma issue
 - Compatível com projetos que usam [Maven](https://maven.apache.org/) (ou nenhum)
 - Não modifique o arquivo fonte durante a execução da aplicação, pois pode interferir no processamento dos arquivos
 - É obrigatório ter diretório 'src' na raiz do projeto
