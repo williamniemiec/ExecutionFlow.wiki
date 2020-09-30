@@ -1,4 +1,5 @@
-# Como usar?
+## 💡 Passo a passo
+
 #### 1) No eclipse, selecione seu projeto, clique com o botão direito, vá em `configure` e selecione a opção `Convert to AspectJ Project`
 
 ![step1](https://github.com/williamniemiec/ExecutionFlow/blob/master/docs/img/howToUse/step1.png?raw=true)
@@ -28,3 +29,9 @@
 <b>OBS:</b> Mantenha a janela do eclipse ativa durante a computação do test path; caso contrário, a computação pode levar mais tempo do que o previsto.
 
 Vale ressaltar que é possível computar todos os test paths de um pacote de uma vez, bastando executar o JUnit no pacote (clique com o botão esquerdo no pacote, vá em `Run As` e selecione `JUnit Test`)
+
+<a name="stop"></a>
+## ⛔ Parar a execução
+Para parar a aplicação, utilize o botão `Stop` na janela `Execution Flow - Remote control`. Não use o botão stop do eclipse, pois senão os arquivos originais não serão restaurados. Isso ocorre porque o stop do eclipse emite um comando SIGKILL, enquanto que o botão stop da janela `Execution Flow - Remote control` emite um comando SIGTERM para finalizar a aplicação. Veja [aqui](https://major.io/2010/03/18/sigterm-vs-sigkill/) mais sobre a diferença desses dois comandos.
+
+![stop](https://github.com/williamniemiec/ExecutionFlow/blob/master/docs/img/howToUse/stop.png)
