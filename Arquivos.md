@@ -1,4 +1,4 @@
-#  Arquivos
+# 📁 Arquivos
 ### /
 |        Nome        |Tipo|Descrição|
 |----------------|-------------------------------|-----------------------------|
@@ -21,9 +21,10 @@
 |		runtime 			|`Diretório`|	Classes e aspectos que coletam os dados de um método em tempo de execução|
 |		util 				|`Diretório`| 	Classes uteis a aplicação  |
 |	Analyzer					|	`Class`			|	Computa test path de um invocado a partir usando depuração. Além disso, registra os métodos chamados pelo invocado	|
-|	ConstructorExecutionFlow	|	`Class`			|	Gera dados* para construtores coletados	|
+|	ConstructorExecutionFlow		|	`Class`			|	Gera dados* para construtores coletados	|
 |	ExecutionFlow				|	`Abstract class`	|	Gera dados* para invocados coletados	|
 |	MethodExecutionFlow			|	`Class`			|	Gera dados* para invocados coletados 	|
+|	RemoteControl				|	`Class`			|	Responsável pelo controle da aplicação pelo usuário	|
 
 \* : Os dados gerados são:
 
