@@ -1,4 +1,4 @@
-# Como é computado o test path?
+# 🤔 Como é computado o test path?
 
 ## <a name="jdb"></a> JDB
 O test path é computado utilizando o debugger do Java (JDB). Porém, usando somente o JDB o test path fica impreciso, visto que linhas são omitidas, principalmente nas seguintes situações:
