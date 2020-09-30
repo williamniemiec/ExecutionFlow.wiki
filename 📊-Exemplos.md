@@ -1,4 +1,3 @@
-# Exemplos
 Alguns exemplos de geração de test paths.  Você pode conferir mais exemplos [aqui](https://github.com/williamniemiec/ExecutionFlow/tree/master/examples/results) (gerado usando a estrutura mostrada na seção [output](https://github.com/williamniemiec/ExecutionFlow/wiki/Output))
 
 <hr />
