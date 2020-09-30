@@ -1,5 +1,4 @@
-# Limitações e pontos importantes
-## Avisos importantes
+## ⚠ Avisos importantes
 - Na primeira execução a execução pode demorar bastante tempo, principalmente quando aparecer a mensagem:
 
 > Fetching dependencies...
@@ -25,8 +24,7 @@ Caso contrário, o arquivo do código fonte pode ser comprometido. Caso isso oco
 - Se um método de teste testar um método mais de uma vez, a ordem do test path dos métodos será aleatória. 
 
 #### Exemplo
-<code>
-
+<pre>
 	public class MultipleTestPaths 
 	{
 		@Test
@@ -40,11 +38,11 @@ Caso contrário, o arquivo do código fonte pode ser comprometido. Caso isso oco
 			assertEquals("", tc.threePaths(3));
 		}
 	}
-</code>
+</pre>
 
 Nesse exemplo, a ordem dos test paths não será necessariamente relativos a ordem de invocação (`tc.threePaths(1)`, `tc.threePaths(2)` e `tc.threePaths(3)`). Essa ordem será aleatória.
 
-## Limitações
+## 🚫 Limitações
 - Linhas que possuem cláusula + corpo na mesma linha não são quebradas em novas linhas se o corpo não possuir chaves.
 
 #### Exemplo (nesse caso o test path seria sempre `169` independentemente da entrada)
