@@ -1,3 +1,5 @@
+# 🔎 Solução de problemas
+
 ## Clean
 Se não for gerado o test path de um ou mais métodos, talvez seja necessário executar `clean` no projeto. Para isso, siga os passos abaixo:
 
