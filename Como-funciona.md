@@ -1,4 +1,4 @@
-# ⚙ Como funciona?
+# ℹ Como funciona?
 
 ![](https://github.com/williamniemiec/ExecutionFlow/blob/master/docs/img/others/visao-geral.png?raw=true)
 
