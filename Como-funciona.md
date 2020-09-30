@@ -1,4 +1,4 @@
-# Como funciona?
+# ⚙ Como funciona?
 
 ![](https://github.com/williamniemiec/ExecutionFlow/blob/master/docs/img/others/visao-geral.png?raw=true)
 
@@ -104,12 +104,11 @@ Se houverem mais métodos de teste, repete a etapa 2; senão, restaura os arquiv
 [Checkpoint](https://github.com/williamniemiec/ExecutionFlow/blob/master/src/executionFlow/util/Checkpoint.java) serve para detectar se um trecho do programa já foi executado por outro que está executando. Por exemplo, suponha que existam 2 programas, P1 e P2, e ambos executam o mesmo trecho de um código. Considere que ambos rodem em processos separados e suponha que o objetivo seja permitir que apenas o programa P1 execute esse trecho, e quando o P2 chegar nele, não execute esse código. O que é feito então é cercar esse trecho com um if cuja condição é verificar se o checkpoint não está ativo. Se entrar no if, ativa o checkpoint e executa o trecho de código. Quando P2 tentar executar esse código, não conseguirá, pois a condição do if será false.
 Em resumo, possui o trecho de código ficaria assim:
 
-<code>
-	
+<pre>
 	...
 	if (!checkpoint.isActive()) {
 		checkpoint.enable()
 		// Trecho de um código
 	}
 	...
-</code>
+</pre>
