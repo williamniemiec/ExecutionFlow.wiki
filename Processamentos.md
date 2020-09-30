@@ -1,4 +1,4 @@
-# Processamento
+# ⚙ Processamento
 
 <a name="pre-proc-test-method"></a>
 ##  Pré-processamento do método de teste
