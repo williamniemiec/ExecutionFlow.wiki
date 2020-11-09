@@ -32,5 +32,6 @@ A geração será em um arquivo CSV contendo o método / construtor testado segu
 ## Métodos de teste que testam o método / construtor testado
 A geração será em um arquivo CSV contendo o método / construtor testado seguido dos métodos de teste que invocam ele. O arquivo será salvo, por padrão, no mesmo diretório dos test paths: `results`, sendo que seu nome será `Testers`.
 
+<a name="src"></a>
 ## Arquivo fonte processado
 Será exportado em um arquivo chamado `SRC.txt` o código fonte modificado no [processamento](https://github.com/williamniemiec/ExecutionFlow/wiki/Processamentos) realizado pela aplicação. O test path será computado a partir dele, e ele se encontra na [mesma estrutura de onde fica os test paths](#tp-file).
