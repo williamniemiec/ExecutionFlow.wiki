@@ -22,6 +22,8 @@
 #### 6) Clique em `Add External JARs...` e selecione o arquivo [`aspectjtools.jar`](https://github.com/williamniemiec/ExecutionFlow/blob/master/lib/aspectjtools.jar). Após isso, clique em `Apply and Close`
 ![step6](https://github.com/williamniemiec/ExecutionFlow/blob/master/docs/img/howToUse/step6.png?raw=true)
 
+<b>⚠ Importante:</b> Se houver versões anteriores da aplicação nessa tela, remova todas (menos a versão atual) para evitar problemas de conflito de versões.
+
 #### 7) Após isso, ao executar qualquer método de teste (que cumpra as restrições da aplicação) será gerado os test paths
 
 ![step7](https://github.com/williamniemiec/ExecutionFlow/blob/master/docs/img/howToUse/step7.png?raw=true)
