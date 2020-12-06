@@ -57,3 +57,6 @@ Caso esse erro ocorra é porque o arquivo [aspectjtools.jar](https://github.com/
 2) Clique em `Add External JARs...` e selecione o arquivo [`aspectjtools.jar`](https://github.com/williamniemiec/ExecutionFlow/blob/master/lib/aspectjtools.jar). Após isso, clique em `Apply and Close`
 
 ![step2](https://github.com/williamniemiec/ExecutionFlow/blob/master/docs/img/howToUse/step6.png?raw=true)
+
+## Session not found
+É provável que o build path contenha versões antigas da aplicação, gerando conflito com a atual. Exclua as outras versões e deixe apenas a atual.
