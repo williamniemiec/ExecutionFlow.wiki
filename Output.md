@@ -26,11 +26,16 @@ Os test paths desse método serão postos nesse diretório:
 
 Um exemplo real desse método pode ser encontrado [aqui](https://github.com/williamniemiec/ExecutionFlow/tree/master/examples/results/examples/controlFlow/TestClass_ControlFlow.ifElseMethod(int)).
 
-## Métodos invocados pelo método / construtor testado
-A geração será em um arquivo CSV contendo o método / construtor testado seguido dos métodos invocados por este. O arquivo será salvo, por padrão, no mesmo diretório dos test paths: `results`, sendo que o nome do arquivo é `MethodsCalledByTestedMethod.csv` (se for relativo a um método testado) ou `MethodsCalledByTestedConstructor.csv` (se for relativo a um construtor testado).
+![](https://raw.githubusercontent.com/williamniemiec/ExecutionFlow/master/docs/img/schemas/export.png)
 
+## Métodos invocados pelo método / construtor testado
+A geração será em um arquivo CSV contendo o método / construtor testado seguido dos métodos invocados por este. O arquivo será salvo, por padrão, no mesmo diretório dos test paths: `results`, sendo que o nome do arquivo é `MCTI.csv` (Methods ).
+
+<a name="mcutm"></a>
 ## Métodos de teste que testam o método / construtor testado
-A geração será em um arquivo CSV contendo o método / construtor testado seguido dos métodos de teste que invocam ele. O arquivo será salvo, por padrão, no mesmo diretório dos test paths: `results`, sendo que seu nome será `Testers`.
+A geração será em um arquivo CSV contendo o método / construtor testado seguido dos métodos de teste que invocam ele. O arquivo será salvo, por padrão, no mesmo diretório dos test paths: `results`, sendo que seu nome será `MCUTM-<TYPE>.csv` (Methods and Constructors Used in Test Methods). `<TYPE>` pode ser:
+* `ALL`: Contém todos os métodos e construtores que são usados por métodos de teste
+* `EFFECTIVE`: Contém todos os métodos e construtores que são usados por métodos de teste e tem seu test path computado pela aplicação
 
 <a name="src"></a>
 ## Arquivo fonte processado
