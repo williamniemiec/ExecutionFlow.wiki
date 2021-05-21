@@ -60,3 +60,7 @@ Caso esse erro ocorra é porque o arquivo [aspectjtools.jar](https://github.com/
 
 ## Session not found
 É provável que o build path contenha versões antigas da aplicação, gerando conflito com a atual. Exclua as outras versões e deixe apenas a atual.
+
+## Out of memory
+Executar a IDE eclipse com o seguinte comando (via linha de comando):
+> ./eclipse.exe -vmargs -Xmx512M
