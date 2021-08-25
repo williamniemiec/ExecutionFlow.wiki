@@ -1,23 +1,26 @@
 ![](https://github.com/williamniemiec/ExecutionFlow/blob/master/docs/img/logo/logo.jpg?raw=true)
 
-<h4 align='center'> Aplicação que tem por objetivo exibir o caminho de teste (test path) de métodos de teste feitos com o JUnit. </h4>
+<h4 align='center'> A tool to compute test paths of Java methods and constructors. </h4>
 
 <hr />
 
-## ⚠ Avisos
-- Se for necessário interromper a execução da aplicação, use o botão `Stop` da janela `Execution Flow - Remote control` ([Ver mais detalhes](https://github.com/williamniemiec/ExecutionFlow/wiki/Como-usar#stop)). Caso você interrompa por outra forma (como pelo botão stop do eclipse) e os arquivos originais não sejam restaurados, verifique a [solução de problemas](https://github.com/williamniemiec/ExecutionFlow/wiki/Solu%C3%A7%C3%A3o-de-problemas) antes de abrir uma issue
-- Compatível com projetos que usam [Maven](https://maven.apache.org/) (ou nenhum)
-- Não modifique o arquivo fonte durante a execução da aplicação, pois pode interferir no processamento dos arquivos
-- É obrigatório ter diretório 'src' na raiz do projeto
+Calculating the code coverage of a test suite depends on the identification of the executed test paths. Available code coverage tools are limited to a few basic tracing strategies and do not provide this information as proper test paths, precluding its use in further analyses. ExecutionFlow aims to generate the test paths of a project at the method level in a suitable format to be manipulated and used for different analysis. It relies on the use of aspect-oriented programming (AOP) to collect information concerning the methods and constructors covered by one or more test methods, a debugger for inspecting the code and a test framework for executing the test method.
 
-Veja todas as limitações e pontos importantes [aqui](https://github.com/williamniemiec/ExecutionFlow/wiki/Limita%C3%A7%C3%B5es-e-pontos-importantes).
+## ⚠ Warnings
+- If it is necessary to stop the application from running, use the `Stop` button in the `ExecutionFlow` window ([See more](https://github.com/williamniemiec/ExecutionFlow/wiki/How-to-use#stop)). If you interrupt by another way (such as the eclipse stop button) and the original files are not restored, check the [troubleshooting section](https://github.com/williamniemiec/ExecutionFlow/wiki/troubleshooting) before opening an issue.
+- Not compatible with projects that use [gradle](https://gradle.org/)
+- Do not modify the source file while the application is running, as it may interfere with file processing
+- It is mandatory to have 'src' directory in the project root
 
-## 🕑 Tempo de execução
-O tempo para ser computado o test path depende de três fatores:
+See all limitations and important points [here](https://github.com/williamniemiec/ExecutionFlow/wiki/limitations-and-important-points).
+
+## 🕑 Runtime
+The time to compute the test path depends on three factors:
 <ul>
-	<li>Tamanho do arquivo que contém o método de teste do método / construtor a ser gerado o test path</li>
-	<li>Tamanho do arquivo que contém o método / construtor a ser gerado o test path</li>
-	<li>Quantidade de instruções que o método executa</li>
+	<li>Size of the file containing the test method of the method / constructor to be generated test path</li>
+	<li>Size of the file containing the method / constructor to be generated the test path</li>
+	<li>Number of instructions the method executes</li>
 </ul>
 
-Os dois primeiros itens estão relacionados com [o pré-processamento e o processamento que é feito](https://github.com/williamniemiec/ExecutionFlow/wiki/Processamentos), enquanto que o último está relacionado com o tempo de execução da [depuração do código](https://github.com/williamniemiec/ExecutionFlow/wiki/Como-%C3%A9-computado-o-test-path#jdb).
+The first two items are related to [preprocessing and the processing that is done](https://github.com/williamniemiec/ExecutionFlow/wiki/processing), while the latter is related to [code debugging](https://github.com/williamniemiec/ExecutionFlow/wiki/how-test-path-is-computed#debugger) runtime.
+
