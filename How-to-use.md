@@ -5,7 +5,7 @@
     <img width=400 alt="step1" src="https://github.com/williamniemiec/ExecutionFlow/blob/master/docs/img/howToUse/step1.png?raw=true" />
 </div>
 
-2. After that, select your project again, right click, go to `AspectJ Tools` and select `Configure AspectJ Build Path`:
+2. After that, select your project again, right click, go to [`AspectJ Tools`](https://github.com/williamniemiec/ExecutionFlow/blob/master/lib/aspectjtools-1.9.6.jar) and select `Configure AspectJ Build Path`:
 <div align="center">
     <img width=400 alt="step2" src="https://github.com/williamniemiec/ExecutionFlow/blob/master/docs/img/howToUse/step2.png?raw=true" />
 </div>
