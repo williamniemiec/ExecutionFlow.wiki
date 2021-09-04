@@ -57,4 +57,4 @@ The generation will be in a CSV file containing the tested method / constructor 
 
 <a name="src"></a>
 ## Source file processed
-The source code modified during [processing](https://github.com/williamniemiec/ExecutionFlow/wiki/processing) will be exported in a file called `SRC.txt`. The test path will be computed from it, and it is in [the same structure as the test paths](#tp-file).
+The source code modified during processing will be exported in a file called `SRC.txt`. The test path will be computed from it, and it is in [the same structure as the test paths](#tp-file).
