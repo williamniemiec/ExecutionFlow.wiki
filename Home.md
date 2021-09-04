@@ -12,7 +12,7 @@ Calculating the code coverage of a test suite depends on the identification of t
 - Do not modify the source file while the application is running, as it may interfere with file processing
 - It is mandatory to have 'src' directory in the project root
 
-See all limitations and important points [here](https://github.com/williamniemiec/ExecutionFlow/wiki/limitations-and-important-points).
+See all limitations and important notices [here](https://github.com/williamniemiec/ExecutionFlow/wiki/limitations-and-important-notices).
 
 ## 🕑 Runtime
 The time to compute the test path depends on three factors:
@@ -22,5 +22,4 @@ The time to compute the test path depends on three factors:
 	<li>Number of instructions the method executes</li>
 </ul>
 
-The first two items are related to [preprocessing and the processing that is done](https://github.com/williamniemiec/ExecutionFlow/wiki/processing), while the latter is related to [code debugging](https://github.com/williamniemiec/ExecutionFlow/wiki/how-test-path-is-computed#debugger) runtime.
 
