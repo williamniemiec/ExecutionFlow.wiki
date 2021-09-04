@@ -41,8 +41,6 @@ As an example, suppose that the test path of the method with this signature will
 The test paths for this method will be placed in this directory:
 > testPaths/controlFlow/TestClass_ControlFlow.ifElseMethod(int)
 
-A real example of this method can be found [here](https://github.com/williamniemiec/ExecutionFlow/tree/master/examples/results/examples/controlFlow/TestClass_ControlFlow.ifElseMethod(int)).
-
 ![](https://raw.githubusercontent.com/williamniemiec/ExecutionFlow/master/docs/img/schemas/export.png)
 
 <a name="mctmc"></a>
