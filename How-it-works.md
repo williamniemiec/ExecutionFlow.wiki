@@ -6,6 +6,8 @@
 
 In this section we present the implementation of ExecutionFlow. In our implementation, we use, respectively, [AspectJ](https://www.eclipse.org/aspectj), [JDB](https://docs.oracle.com/javase/7/docs/technotes/tools/windows/jdb.html), and [JUnit](https://junit.org/). Next we detail the main implementation decisions of ExecutionFlow.
 
+![schema1](https://github.com/williamniemiec/ExecutionFlow/blob/master/docs/img/schemas/general-schema-1.png?raw=true)
+
 ## Advices
 We use the advices to perform most of the computation required to collect the test paths. This computation involves collecting information  about the M/CUTs, adapting the code of the test methods and of the M/CUTs to allow the correct tracing, and controlling part of the path extraction process. 
 
@@ -26,7 +28,6 @@ A second advice performs the following actions when the execution reaches a test
 4. compilation of the files with the M/CUTs instrumented as described above.
     
 5. execution of the test method and extraction of the test paths using a debugger, as explained in Section [Test path extraction using a Debugger](#tool_design:debugger).
-
 
 ## Test path extraction using a Debugger <a name="tool_design:debugger"></a>
 The last action defined as an advice for when a test method is executed is responsible for the actual test path extraction and this is performed through the use of a debugger. Debuggers are programs that allow us to follow the execution of another program one line at a time and inspect its state during this process. An useful functionality of a debugger is the possibility of stopping at certain points of the source code (called breakpoints) and, from that point on, take specific actions such as step into a sentence (to carefully inspect its code), step over a sentence (execute without inspecting its contents), or simply continue (resume execution until the next breakpoint). 
@@ -71,3 +72,5 @@ One can deal with this situation in two ways: either assuming that all tests are
 As for the dummy instructions that must be added to the code as explained before, in this implementation we add a dummy assignment statement (like `int d41d8c = 0`) that does not affect the system behavior. To avoid any conflict with identifiers of the original code, we use the [MD5 encoding](https://cs.indstate.edu/~fsagar/doc/paper.pdf) of the timestamp in the added statement. 
 
 After all modifications, the file is compiled and the debugger is executed over this modified file. Once the execution of the debugger is finished, the original files of the test and M/CUTs  are restored.
+
+![schema1](https://github.com/williamniemiec/ExecutionFlow/blob/master/docs/img/schemas/general-schema-2.png?raw=true)
