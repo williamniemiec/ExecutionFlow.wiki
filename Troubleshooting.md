@@ -74,7 +74,7 @@ If this error occurs, it is because the library [aspectjtools.jar](https://githu
     <img height="400" alt="step1" src="https://github.com/williamniemiec/ExecutionFlow/blob/master/docs/img/howToUse/step5.png?raw=true" />
 </div>
 
-2. Click `Add External JARs...` and select the file [`aspectjtools.jar`](https://github.com/williamniemiec/ExecutionFlow/blob/master/lib/aspectjtools.jar). After that, click on `Apply and Close`:
+2. Click `Add External JARs...` and select the file [`aspectjtools.jar`](https://github.com/williamniemiec/ExecutionFlow/blob/master/lib/aspectjtools-1.9.6.jar). After that, click on `Apply and Close`:
 <div align="center">
     <img height="400" alt="step2" src="https://github.com/williamniemiec/ExecutionFlow/blob/master/docs/img/howToUse/step6.png?raw=true" />
 </div>
