@@ -30,8 +30,7 @@ A second advice performs the following actions when the execution reaches a test
 
 ## Test path extraction using a Debugger <a name="tool_design:debugger"></a>
 The last action defined as an advice for when a test method is executed is responsible for the actual test path extraction and this is performed through the use of a debugger. Debuggers are programs that allow us to follow the execution of another program one line at a time and inspect its state during this process. An useful functionality of a debugger is the possibility of stopping at certain points of the source code (called breakpoints) and, from that point on, take specific actions such as step into a sentence (to carefully inspect its code), step over a sentence (execute without inspecting its contents), or simply continue (resume execution until the next breakpoint). 
-%In our approach, a debugger has a fundamental role, as it is through it that the test path will be obtained. 
-To extract the test paths, we add a breakpoint in each M/CUT called from a test method and, when the debugger passes through these breakpoints, we step into those methods and constructors and register the number of all lines that are executed.
+In our approach, a debugger has a fundamental role, as it is through it that the test path will be obtained. To extract the test paths, we add a breakpoint in each M/CUT called from a test method and, when the debugger passes through these breakpoints, we step into those methods and constructors and register the number of all lines that are executed.
 In more detail, the following actions are performed in this step of the process:
 
 1. Place a breakpoint on the call to the M/CUT identified in the test method. This breakpoint is placed on the line where the method or constructor is invoked.
