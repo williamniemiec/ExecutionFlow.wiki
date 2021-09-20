@@ -5,17 +5,17 @@ If the test path of one or more methods is not generated, it may be necessary to
 
 1. With the Eclipse opened and your project too, go to `Project` and click `Clean...`:
 <div align="center">
-    <img height="400" alt="step1" src="https://github.com/williamniemiec/ExecutionFlow/blob/master/docs/img/throubleshooting/clean/step1.png?raw=true" />
+    <img height="400" alt="step1" src="https://raw.githubusercontent.com/williamniemiec/ExecutionFlow/master/docs/img/troubleshooting/clean/step1.png" />
 </div>
 
 2. Select your project (in this example it's called 'ExecutionFlow' and click on `Clean`):
 <div align="center">
-    <img height="400" alt="step2" src="https://github.com/williamniemiec/ExecutionFlow/blob/master/docs/img/throubleshooting/clean/step2.png?raw=true" />
+    <img height="400" alt="step2" src="https://raw.githubusercontent.com/williamniemiec/ExecutionFlow/master/docs/img/troubleshooting/clean/step2.png" />
 </div>
 
 3. Run the test method again and the test path will be generated:
 <div align="center">
-    <img height="400" alt="step3" src="https://github.com/williamniemiec/ExecutionFlow/blob/master/docs/img/throubleshooting/clean/step3.png?raw=true" />
+    <img height="400" alt="step3" src="https://raw.githubusercontent.com/williamniemiec/ExecutionFlow/master/docs/img/troubleshooting/clean/step3.png" />
 </div>
 
 
@@ -24,17 +24,17 @@ First, try clicking `F5` on the file to see if it is restored. Otherwise, if you
 
 1. Go to the directory where your source file is (in this example the source file you want to retrieve is called 'TestClass_ControlFlow.java'):
 <div align="center">
-    <img alt="step1" src="https://github.com/williamniemiec/ExecutionFlow/blob/master/docs/img/throubleshooting/restoreFile/method/step1.png?raw=true" />
+    <img alt="step1" src="https://raw.githubusercontent.com/williamniemiec/ExecutionFlow/master/docs/img/troubleshooting/restoreFile/step1.png" />
 </div>
 
 2. Delete the modified source file ('TestClass_ControlFlow.java'):
 <div align="center">
-    <img alt="step2" src="https://github.com/williamniemiec/ExecutionFlow/blob/master/docs/img/throubleshooting/restoreFile/method/step2.png?raw=true" />
+    <img alt="step2" src="https://raw.githubusercontent.com/williamniemiec/ExecutionFlow/master/docs/img/troubleshooting/restoreFile/step2.png" />
 </div>
 
 3. Rename the file 'TestClass_ControlFlow.java.original' to `TestClass_ControlFlow.java`:
 <div align="center">
-    <img alt="step3" src="https://github.com/williamniemiec/ExecutionFlow/blob/master/docs/img/throubleshooting/restoreFile/method/step3.png?raw=true" />
+    <img alt="step3" src="https://raw.githubusercontent.com/williamniemiec/ExecutionFlow/master/docs/img/troubleshooting/restoreFile/step3.png" />
 </div>
 
 After that your source file will be restored.
@@ -47,17 +47,17 @@ If you have interrupted the application's execution before generating the test p
 
 1. Go to the directory containing the test method source code (in this example the test method file name is `ControlFlowTest.java`):
 <div align="center">
-    <img alt="step1" src="https://github.com/williamniemiec/ExecutionFlow/blob/master/docs/img/throubleshooting/restoreFile/testMethod/step1.png?raw=true" />
+    <img alt="step1" src="https://raw.githubusercontent.com/williamniemiec/ExecutionFlow/master/docs/img/troubleshooting/restoreFile/testMethod/step1.png" />
 </div>
 
 2. Delete the modified source file (`ControlFlowTest.java`):
 <div align="center">
-    <img alt="step2" src="https://github.com/williamniemiec/ExecutionFlow/blob/master/docs/img/throubleshooting/restoreFile/testMethod/step2.png?raw=true" />
+    <img alt="step2" src="https://raw.githubusercontent.com/williamniemiec/ExecutionFlow/master/docs/img/troubleshooting/restoreFile/testMethod/step2.png" />
 </div>
 
 3. Rename the `ControlFlowTest.java.original` file to `ControlFlowTest.java`:
 <div align="center">
-    <img alt="step3" src="https://github.com/williamniemiec/ExecutionFlow/blob/master/docs/img/throubleshooting/restoreFile/testMethod/step3.png?raw=true" />
+    <img alt="step3" src="https://raw.githubusercontent.com/williamniemiec/ExecutionFlow/master/docs/img/troubleshooting/restoreFile/testMethod/step3.png" />
 </div>
 
 ## <a name="could-not-recover-all-backup-files"></a> It is not possible to recover all backup files
